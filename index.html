@@ -4,6 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Midou — Windows XP Portfolio</title>
+<meta name="description" content="بورتفوليو تفاعلي لمحمد زوبيد بتصميم سطح مكتب Windows XP — مشاريع، معرض أعمال، سيرة ذاتية، وألعاب مدمجة بما فيها محرك شطرنج مكتوب بالكامل بجافاسكريبت.">
+<meta name="keywords" content="Mohammed Zoubid, زوبيد محمد, Frontend Developer, Windows XP Portfolio, بورتفوليو, مطور ويب, الجزائر">
+<meta name="author" content="Mohammed Zoubid">
+<link rel="canonical" href="https://mozify-portfolio.example/">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Midou — Windows XP Portfolio">
+<meta property="og:description" content="بورتفوليو تفاعلي بتصميم سطح مكتب Windows XP — مشاريع، معرض أعمال، سيرة ذاتية وألعاب.">
+<meta property="og:image" content="https://api.dicebear.com/7.x/bottts/svg?seed=Midou-XP">
+<meta property="og:url" content="https://mozify-portfolio.example/">
+<meta property="og:locale" content="ar_DZ">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Midou — Windows XP Portfolio">
+<meta name="twitter:description" content="بورتفوليو تفاعلي بتصميم سطح مكتب Windows XP — مشاريع، معرض أعمال، سيرة ذاتية وألعاب.">
+<meta name="twitter:image" content="https://api.dicebear.com/7.x/bottts/svg?seed=Midou-XP">
+<!-- Favicon (SVG data URI — أيقونة كمبيوتر بسيطة بألوان XP) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%231E50A0'/%3E%3Crect x='9' y='11' width='30' height='20' rx='2' fill='%23fff'/%3E%3Crect x='12' y='14' width='24' height='14' fill='%235AA9E6'/%3E%3Crect x='19' y='33' width='10' height='4' fill='%23ccc'/%3E%3Crect x='14' y='37' width='20' height='3' rx='1.5' fill='%23888'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
@@ -379,6 +397,16 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Tahoma,'Tajawal',sa
 .resume-doc-section-title{font-size:12px;font-weight:700;color:#1E50A0;border-bottom:2px solid #1E50A0;padding-bottom:2px;margin-bottom:6px}
 .resume-doc-item{font-size:11.5px;margin-bottom:5px;line-height:1.6}
 .resume-doc-item b{color:#222}
+.resume-doc-contact{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:10.5px;color:#555;margin:2px 0 16px;padding-bottom:10px;border-bottom:1px solid #E0E0E0}
+.resume-doc-job{margin-bottom:10px}
+.resume-doc-job:last-child{margin-bottom:0}
+.resume-doc-job-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;align-items:baseline}
+.resume-doc-job-title{font-size:11.5px;font-weight:700;color:#222}
+.resume-doc-job-org{font-size:10.5px;color:#1E50A0;font-weight:600}
+.resume-doc-job-date{font-size:10px;color:#888;white-space:nowrap}
+.resume-doc-job ul{margin:3px 0 0;padding-inline-start:16px}
+.resume-doc-job li{font-size:11px;line-height:1.55;margin-bottom:2px;color:#333}
+.resume-doc-footer{margin-top:16px;padding-top:8px;border-top:1px solid #E0E0E0;font-size:10px;color:#888;display:flex;gap:16px;flex-wrap:wrap}
 
 /* ═══════════════════════════════════════════════
    RECYCLE BIN WINDOW
@@ -606,6 +634,46 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Tahoma,'Tajawal',sa
 
 /* Snap ghost for drag */
 .snap-ghost{position:fixed;border:2px dashed rgba(49,106,197,0.7);background:rgba(49,106,197,0.08);pointer-events:none;z-index:99;border-radius:3px;display:none}
+
+/* ═══════════════════════════════════════════════
+   MOBILE FALLBACK SCREEN (≤768px) — البند 6
+   بدل محاولة تكييف سطح المكتب الكامل (نوافذ قابلة للسحب،
+   نقر مزدوج، شريط مهام...) وهو أمر شبه مستحيل على شاشة صغيرة
+   بدون إعادة هندسة كاملة، نعرض نسخة مبسطة وسريعة:
+   نبذة + المشاريع + التواصل، وندعو الزائر لفتح النسخة
+   الكاملة على شاشة أكبر.
+═══════════════════════════════════════════════ */
+#mobile-screen{display:none}
+@media (max-width:768px){
+  #loading-screen,#welcome-screen,#wallpaper,.watermark,#desktop-icons,#windows-layer,
+  #ctx-menu,#start-menu,#shutdown-dialog,#taskbar,#vol-popup,#tooltip{display:none !important}
+  #mobile-screen{display:block;position:fixed;inset:0;z-index:5000;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:linear-gradient(180deg,#0A2A6E 0%,#1246BE 40%,#1A56D4 65%,#0A2A6E 100%);
+    font-family:Tahoma,'Tajawal',sans-serif;padding:26px 16px 40px}
+}
+#mobile-hero{text-align:center;color:#fff;margin-bottom:18px}
+#mobile-hero .m-avatar{width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;
+  justify-content:center;font-size:28px;margin:0 auto 10px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#mobile-hero h1{font-size:18px;margin:0 0 3px}
+#mobile-hero p{font-size:11.5px;opacity:.88;margin:0 0 12px}
+.m-note{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:8px;
+  padding:8px 14px;font-size:10.5px;color:#fff;margin:0 auto;max-width:320px;line-height:1.5}
+.m-lang-row{display:flex;justify-content:center;gap:6px;margin:14px 0 4px}
+.m-lang-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:11px;
+  padding:5px 12px;border-radius:14px}
+.m-lang-btn.active{background:#fff;color:#1246BE;font-weight:700}
+.m-card{background:#fff;border-radius:10px;padding:16px;margin:14px 0;box-shadow:0 3px 14px rgba(0,0,0,.25)}
+.m-card h2{font-size:13px;color:#1E50A0;border-bottom:2px solid #1E50A0;padding-bottom:6px;margin:0 0 10px}
+.m-card p{font-size:12px;color:#333;line-height:1.75;margin:0}
+.m-proj{padding:10px 0;border-bottom:1px solid #eee}
+.m-proj:last-child{border-bottom:none;padding-bottom:0}
+.m-proj-name{font-size:12.5px;font-weight:700;color:#222;display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.m-proj-desc{font-size:11px;color:#555;line-height:1.65}
+.m-proj-tech{font-size:10px;color:#1E50A0;margin-top:5px;font-weight:600}
+.m-links{display:flex;flex-direction:column;gap:9px}
+.m-link{display:flex;align-items:center;gap:10px;background:#F4F5F7;border-radius:8px;padding:11px 13px;
+  font-size:12px;color:#222;text-decoration:none;border:1px solid #EAEAEA}
+.m-link .m-link-icon{font-size:15px;width:20px;text-align:center}
 </style>
 </head>
 <body>
@@ -621,6 +689,9 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Tahoma,'Tajawal',sa
     </div>
   </div>
 </div>
+
+<!-- ── MOBILE FALLBACK SCREEN (≤768px) — البند 6 ── -->
+<div id="mobile-screen"><div id="mobile-content"></div></div>
 
 <!-- ── LOADING SCREEN ─────────────────────── -->
 <div id="loading-screen">
@@ -809,6 +880,10 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Tahoma,'Tajawal',sa
   </div>
 </div>
 
+<!-- مكتبات خارجية عبر CDN: html2pdf.js لتوليد PDF حقيقي للسيرة الذاتية (البند 4)، EmailJS لإرسال نماذج التواصل/الطلب فعلياً (البند 8) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
 <script>
 /* ═══════════════════════════════════════════════
    SOUND ENGINE (defined first — used everywhere below)
@@ -887,8 +962,8 @@ const ICONS = {
 ═══════════════════════════════════════════════ */
 const APPS = [
   { id:'facebook',  label:'فيسبوك',      icon:'facebook',    type:'social', title:'فيسبوك — محمد',         desc:'تواصل معي على فيسبوك',              url:'https://www.facebook.com/mohamed.zoubid.39?locale=fr_FR', w:360, h:280, tooltip:'Facebook — محمد' },
-  { id:'instagram', label:'إنستغرام',    icon:'instagram',   type:'social', title:'Instagram — 19_moha_20', desc:'تابعني على إنستغرام',               url:'https://www.instagram.com/19_moha_20/saved/', w:360, h:280, tooltip:'Instagram — 19_moha_20' },
-  { id:'tiktok',    label:'تيك توك',     icon:'tiktok',      type:'social', title:'TikTok — @moha_bd1',     desc:'شاهد محتواي على تيك توك',           url:'https://www.tiktok.com/@moha_bd1', w:360, h:280, tooltip:'TikTok — @moha_bd1' },
+  { id:'instagram', label:'إنستغرام',    icon:'instagram',   type:'social', title:'Instagram — 19_moha_20', desc:'تابعني على إنستغرام',               url:'https://www.instagram.com/19_moha_20/', w:360, h:280, tooltip:'Instagram — 19_moha_20' },
+  { id:'tiktok',    label:'تيك توك',     icon:'tiktok',      type:'social', title:'TikTok — @Mozify_Gm',    desc:'شاهد محتواي على تيك توك',           url:'https://www.tiktok.com/@Mozify_Gm', w:360, h:280, tooltip:'TikTok — @Mozify_Gm' },
   { id:'spotify',   label:'Spotify',     icon:'spotify',     type:'social', title:'Spotify — Midou',        desc:'استمع إلى قوائم التشغيل الخاصة بي', url:'https://open.spotify.com/user/31cz7m5ksf2ppuwi4muh2chepgye', w:360, h:280, tooltip:'Spotify — Midou' },
   { id:'steam',     label:'Steam',       icon:'steam',       type:'social', title:'Steam — Midou',          desc:'أضفني كصديق على Steam',              url:'https://steamcommunity.com/profiles/76561199559328881/', w:360, h:280, tooltip:'Steam — Midou' },
   { id:'about',     label:'نبذة عني.txt',icon:'notepad',     type:'about',  title:'Midou — البورتفوليو',    desc:'', url:'', w:460, h:420, tooltip:'افتح ملف النبذة الشخصية' },
@@ -1169,28 +1244,55 @@ function st(key){ return (SERVICES_I18N[currentLang||'ar']||SERVICES_I18N.ar)[ke
 const SERVICE_KEYS=['reports','bachelor','master','ppt','spss','excel','webdev'];
 const SERVICE_EMOJI={reports:'📑',bachelor:'🎓',master:'🎓',ppt:'📽️',spss:'📈',excel:'📊',webdev:'🌐'};
 
+/* ─────────────────────────────────────────────
+   PERSONAL_INFO — بيانات شخصية مشتركة (تُستخدم في
+   السيرة الذاتية وشاشة الجوال المبسطة معاً)
+───────────────────────────────────────────── */
+const PERSONAL_INFO = {
+  ar:{ name:'زوبيد محمد', sub:'مطوّر Frontend | نظم المعلومات والمحاسبة والتسيير',
+       phone:'0674947157', email:'mohzoubid@gmail.com', addr:'رقم 17، حي السلام، بئر الجير، وهران',
+       about:'شغوف بالإعلام الآلي، متعدد المهارات ودقيق، أجمع بين كفاءة مزدوجة في نظم المعلومات والتسيير المحاسبي. حاصل على ليسانس في "نظم المعلومات" وشهادة تقني سامي في "المحاسبة والتسيير"، أمتلك أساساً تقنياً متيناً مع فهم دقيق لعمليات التسيير. أتقن تطوير البرمجيات وأدوات المكتب، وأجمع بين روح التحليل والقدرة على حل المشكلات المعقدة. ملتزم بالتعلم المستمر، وعازم على وضع مهاراتي في خدمة الأداء والابتكار داخل مؤسسة ديناميكية.' },
+  en:{ name:'Zoubid Mohammed', sub:'Frontend Developer | Information Systems & Accounting-Management',
+       phone:'0674947157', email:'mohzoubid@gmail.com', addr:'N°17 Hay EL SALAM, Bir El Djir, Oran',
+       about:`Passionate about computer science, versatile and rigorous, I bring together dual expertise in information systems and accounting management. Holder of a Bachelor's degree in "Information Systems" and a Higher Technician diploma in "Accounting and Management", I have a solid technical foundation combined with a precise understanding of management processes. Proficient in software development and office tools, I combine analytical thinking with the ability to solve complex problems. Committed to continuous learning, I am determined to put my skills at the service of performance and innovation within a dynamic organization.` },
+  fr:{ name:'Zoubid Mohammed', sub:`Développeur Frontend | Systèmes d'Information & Comptabilité-Gestion`,
+       phone:'0674947157', email:'mohzoubid@gmail.com', addr:'N°17 Hay EL SALAM, Bir El Djir, Oran',
+       about:`Passionné par l'informatique, polyvalent et rigoureux, je suis doté d'une double compétence en systèmes informatiques et en gestion comptable. Titulaire d'une Licence en "Systèmes informatiques" et d'un diplôme de Technicien supérieur en "Comptabilité et gestion", je possède une solide base technique alliée à une compréhension fine des processus de gestion. Maitrisant le développement logiciel et les outils bureautiques, j'allie esprit d'analyse et capacité à résoudre des problèmes complexes. Engagé dans l'apprentissage continu, je suis déterminé à mettre mes compétences au service de la performance et de l'innovation au sein d'une organisation dynamique.` }
+};
 const PROJECTS_DATA = [
   { key:'portfolio', emoji:'🖥️', tech:['HTML','CSS','JavaScript'], demo:'#', github:'#',
     name:{ar:'بورتفوليو Windows XP',en:'Windows XP Portfolio',fr:'Portfolio Windows XP'},
     desc:{ar:'هذا الموقع نفسه! بورتفوليو تفاعلي كامل بتصميم سطح مكتب Windows XP، يضم نوافذ، ألعاباً، ومحرك شطرنج خاص — كل ذلك في ملف HTML واحد.',
           en:'This very site! A full interactive portfolio styled as a Windows XP desktop, featuring windows, games, and a custom chess engine — all in a single HTML file.',
           fr:'Ce site lui-même ! Un portfolio interactif complet au style bureau Windows XP, avec fenêtres, jeux et un moteur d\'échecs personnalisé — tout dans un seul fichier HTML.'} },
-  { key:'placeholder1', emoji:'📦', tech:['—'], demo:'#', github:'#',
-    name:{ar:'مشروع قادم #1 (مثال)',en:'Upcoming Project #1 (placeholder)',fr:'Projet à venir #1 (exemple)'},
-    desc:{ar:'هذا مجلد نموذجي — استبدله بمشروعك الحقيقي (صورة، وصف، تقنيات، روابط).',
-          en:'This is a placeholder folder — replace it with your real project (screenshot, description, tech, links).',
-          fr:'Ceci est un dossier d\'exemple — remplacez-le par votre vrai projet (capture, description, technologies, liens).'} },
-  { key:'placeholder2', emoji:'📦', tech:['—'], demo:'#', github:'#',
-    name:{ar:'مشروع قادم #2 (مثال)',en:'Upcoming Project #2 (placeholder)',fr:'Projet à venir #2 (exemple)'},
-    desc:{ar:'مجلد نموذجي آخر بانتظار مشروعك الحقيقي التالي.',
-          en:'Another placeholder folder waiting for your next real project.',
-          fr:'Un autre dossier d\'exemple en attente de votre prochain vrai projet.'} },
+  { key:'mohasabi', emoji:'🧮', tech:['React','Design System','Fluent UI'], demo:'#', github:'#',
+    name:{ar:'MOHASABI — محاسبة جزائرية',en:'MOHASABI — Algerian Accounting Software',fr:'MOHASABI — Logiciel de comptabilité algérien'},
+    desc:{ar:'برنامج محاسبة احترافي موجّه للشركات الجزائرية، متوافق مع المخطط المحاسبي الوطني (PCN 2010)، مع تصريح ضريبي G50 يُعبّأ تلقائياً من القيود المحاسبية، ونظام تصميم كامل بروح Windows 11 Fluent Design. للمشروع إعلان سينمائي ترويجي منتَج بـ Blender.',
+          en:'A professional accounting application for Algerian companies, compliant with the national accounting plan (PCN 2010), featuring an auto-filled G50 tax declaration generated from journal entries and a full Windows 11 Fluent Design–inspired design system. The project has a promotional cinematic trailer produced with Blender.',
+          fr:'Un logiciel de comptabilité professionnel pour les entreprises algériennes, conforme au Plan Comptable National (PCN 2010), avec une déclaration fiscale G50 pré-remplie automatiquement à partir des écritures de journaux, sur un système de design inspiré de Windows 11 Fluent Design. Le projet dispose d\'une bande-annonce promotionnelle réalisée avec Blender.'} },
+  { key:'zakerbac', emoji:'🎓', tech:['—'], demo:'#', github:'#',
+    name:{ar:'ZAKER BAC',en:'ZAKER BAC',fr:'ZAKER BAC'},
+    desc:{ar:'منصة تعلّم بالذكاء الاصطناعي لمساعدة تلاميذ الجزائر على التحضير لامتحان البكالوريا، عبر تجربة تعلّم تفاعلية ومخصّصة لكل طالب.',
+          en:'An AI-powered learning platform helping Algerian students prepare for the Baccalaureate exam, through an interactive, personalized learning experience.',
+          fr:'Une plateforme d\'apprentissage propulsée par l\'IA pour aider les élèves algériens à préparer l\'examen du Baccalauréat, à travers une expérience interactive et personnalisée.'} },
 ];
+/* ─────────────────────────────────────────────
+   GALLERY_FOLDERS — لإضافة صورك الحقيقية:
+   ضع رابط كل صورة داخل مصفوفة images[] (رابط خارجي
+   https://... أو مسار محلي مثل "gallery/photoshop-1.jpg"
+   بعد رفع ملفات الصور بجانب index.html).
+   إن كان الرابط فارغاً أو غير صالح، يظهر الإيموجي
+   تلقائياً كبديل أنيق (fallback) دون كسر التصميم.
+───────────────────────────────────────────── */
 const GALLERY_FOLDERS = [
-  { key:'photoshop', emoji:'🎨', name:{ar:'أعمال Photoshop',en:'Photoshop Work',fr:'Travaux Photoshop'}, count:3 },
-  { key:'ppt', emoji:'📽️', name:{ar:'تصاميم PowerPoint',en:'PowerPoint Designs',fr:'Designs PowerPoint'}, count:3 },
-  { key:'web', emoji:'🌐', name:{ar:'نماذج تصميم ويب',en:'Web Design Samples',fr:'Exemples de design web'}, count:2 },
-  { key:'academic', emoji:'🎓', name:{ar:'نماذج أعمال أكاديمية',en:'Academic Work Examples',fr:'Exemples de travaux académiques'}, count:2 },
+  { key:'photoshop', emoji:'🎨', name:{ar:'أعمال Photoshop',en:'Photoshop Work',fr:'Travaux Photoshop'},
+    images:[ 'gallery/photoshop-1.jpg', 'gallery/photoshop-2.jpg', 'gallery/photoshop-3.jpg' ] },
+  { key:'ppt', emoji:'📽️', name:{ar:'تصاميم PowerPoint',en:'PowerPoint Designs',fr:'Designs PowerPoint'},
+    images:[ 'gallery/ppt-1.jpg', 'gallery/ppt-2.jpg', 'gallery/ppt-3.jpg' ] },
+  { key:'web', emoji:'🌐', name:{ar:'نماذج تصميم ويب',en:'Web Design Samples',fr:'Exemples de design web'},
+    images:[ 'gallery/web-1.jpg', 'gallery/web-2.jpg' ] },
+  { key:'academic', emoji:'🎓', name:{ar:'نماذج أعمال أكاديمية',en:'Academic Work Examples',fr:'Exemples de travaux académiques'},
+    images:[ 'gallery/academic-1.jpg', 'gallery/academic-2.jpg' ] },
 ];
 function applyLanguage(lang){
   currentLang = lang;
@@ -1221,6 +1323,68 @@ function applyLanguage(lang){
   if(typeof buildDesktop==='function') buildDesktop();
   if(typeof buildStartMenu==='function') buildStartMenu();
   if(typeof updateClock==='function') updateClock();
+  if(typeof renderMobileScreen==='function') renderMobileScreen();
+}
+function renderMobileScreen(){
+  const el=document.getElementById('mobile-content');
+  if(!el) return;
+  const lang=currentLang||'ar';
+  const P=PERSONAL_INFO[lang]||PERSONAL_INFO.ar;
+  const T = lang==='en' ? {
+    note:'Best experienced on a larger screen — here\'s a quick overview in the meantime.',
+    about:'About Me', projects:'Projects', contact:'Get in Touch', demo:'Live demo', code:'Source code'
+  } : lang==='fr' ? {
+    note:'Idéalement à découvrir sur grand écran — voici un aperçu rapide en attendant.',
+    about:'À propos de moi', projects:'Projets', contact:'Me contacter', demo:'Démo en ligne', code:'Code source'
+  } : {
+    note:'أفضل تجربة على شاشة أكبر — إليك لمحة سريعة في هذه الأثناء.',
+    about:'نبذة عني', projects:'المشاريع', contact:'تواصل معي', demo:'ديمو مباشر', code:'الكود المصدري'
+  };
+  const projHtml = PROJECTS_DATA.map(p=>{
+    const name=p.name[lang]||p.name.ar;
+    const desc=p.desc[lang]||p.desc.ar;
+    const links=[];
+    if(p.demo && p.demo!=='#') links.push(`<a class="m-link" href="${p.demo}" target="_blank" rel="noopener"><span class="m-link-icon">🔗</span>${T.demo}</a>`);
+    if(p.github && p.github!=='#') links.push(`<a class="m-link" href="${p.github}" target="_blank" rel="noopener"><span class="m-link-icon">💻</span>${T.code}</a>`);
+    return `<div class="m-proj">
+      <div class="m-proj-name">${p.emoji} ${name}</div>
+      <div class="m-proj-desc">${desc}</div>
+      ${p.tech && p.tech[0]!=='—' ? `<div class="m-proj-tech">${p.tech.join(' • ')}</div>` : ''}
+      ${links.length?`<div class="m-links" style="margin-top:8px">${links.join('')}</div>`:''}
+    </div>`;
+  }).join('');
+  el.innerHTML = `
+    <div id="mobile-hero">
+      <div class="m-avatar">🖥️</div>
+      <h1>${P.name}</h1>
+      <p>${P.sub}</p>
+      <div class="m-note">📱 ${T.note}</div>
+      <div class="m-lang-row">
+        <button class="m-lang-btn ${lang==='ar'?'active':''}" data-lang="ar" aria-label="العربية">AR</button>
+        <button class="m-lang-btn ${lang==='en'?'active':''}" data-lang="en" aria-label="English">EN</button>
+        <button class="m-lang-btn ${lang==='fr'?'active':''}" data-lang="fr" aria-label="Français">FR</button>
+      </div>
+    </div>
+    <div class="m-card">
+      <h2>👤 ${T.about}</h2>
+      <p>${P.about}</p>
+    </div>
+    <div class="m-card">
+      <h2>💼 ${T.projects}</h2>
+      ${projHtml}
+    </div>
+    <div class="m-card">
+      <h2>✉️ ${T.contact}</h2>
+      <div class="m-links">
+        <a class="m-link" href="mailto:${P.email}"><span class="m-link-icon">✉️</span>${P.email}</a>
+        <a class="m-link" href="tel:${P.phone}"><span class="m-link-icon">📞</span>${P.phone}</a>
+        <a class="m-link" href="https://www.instagram.com/19_moha_20/" target="_blank" rel="noopener"><span class="m-link-icon">📷</span>Instagram</a>
+        <a class="m-link" href="https://www.tiktok.com/@Mozify_Gm" target="_blank" rel="noopener"><span class="m-link-icon">🎵</span>TikTok</a>
+      </div>
+    </div>`;
+  el.querySelectorAll('.m-lang-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>applyLanguage(btn.dataset.lang));
+  });
 }
 function showLangScreen(onDone){
   const ls=document.getElementById('lang-screen');
@@ -1396,9 +1560,9 @@ function createWindow({id,title,icon,w,h,content}){
       <div class="win-icon">${iconSvg}</div>
       <div class="win-title">${title}</div>
       <div class="win-controls">
-        <button class="win-btn win-btn-min" title="تصغير">─</button>
-        <button class="win-btn win-btn-max" title="تكبير">□</button>
-        <button class="win-btn win-btn-close" title="إغلاق">✕</button>
+        <button class="win-btn win-btn-min" title="تصغير" aria-label="تصغير النافذة">─</button>
+        <button class="win-btn win-btn-max" title="تكبير" aria-label="تكبير النافذة">□</button>
+        <button class="win-btn win-btn-close" title="إغلاق" aria-label="إغلاق النافذة">✕</button>
       </div>
     </div>
     <div class="win-body">${content}</div>
@@ -1890,7 +2054,7 @@ function buildAboutContent(){
         <div class="about-social-links">
           <div class="about-social-link" onclick="openApp('facebook')"><span class="icon-dot" style="background:#1877F2"></span>${appLabel('facebook')||'فيسبوك'} — محمد زوبيد</div>
           <div class="about-social-link" onclick="openApp('instagram')"><span class="icon-dot" style="background:#E1306C"></span>${appLabel('instagram')||'إنستغرام'} — @19_moha_20</div>
-          <div class="about-social-link" onclick="openApp('tiktok')"><span class="icon-dot" style="background:#010101"></span>${appLabel('tiktok')||'تيك توك'} — @moha_bd1</div>
+          <div class="about-social-link" onclick="openApp('tiktok')"><span class="icon-dot" style="background:#010101"></span>${appLabel('tiktok')||'تيك توك'} — @Mozify_Gm</div>
           <div class="about-social-link" onclick="openApp('spotify')"><span class="icon-dot" style="background:#1DB954"></span>Spotify — Midou</div>
           <div class="about-social-link" onclick="openApp('steam')"><span class="icon-dot" style="background:#1B2838"></span>Steam — Midou</div>
         </div>
@@ -3147,8 +3311,28 @@ function initRating(winId){
 }
 
 /* ═══════════════════════════════════════════════
-   CONTACT FORM (mailto — no real mail server)
+   CONTACT + ORDER FORMS — إرسال حقيقي عبر EmailJS
+   مع mailto كخيار احتياطي تلقائي عند أي فشل (البند 8)
+
+   لتفعيل الإرسال الحقيقي (خطوات لمرة واحدة):
+   1) أنشئ حساباً مجانياً على https://www.emailjs.com
+   2) Email Services → أضف خدمة (مثلاً Gmail) → انسخ Service ID
+   3) Email Templates → أنشئ قالباً يستخدم المتغيرات
+      {{from_name}} {{from_email}} {{subject}} {{message}} → انسخ Template ID
+   4) Account → General → انسخ Public Key
+   5) ضع القيم الثلاث أدناه بدل YOUR_SERVICE_ID / YOUR_TEMPLATE_ID / YOUR_PUBLIC_KEY
+   قبل إدخال القيم الحقيقية، سيعمل الموقع تلقائياً عبر mailto (يفتح تطبيق البريد)
+   دون أي كسر أو أخطاء ظاهرة للزائر.
 ═══════════════════════════════════════════════ */
+const EMAILJS_SERVICE_ID='YOUR_SERVICE_ID';
+const EMAILJS_TEMPLATE_ID='YOUR_TEMPLATE_ID';
+const EMAILJS_PUBLIC_KEY='YOUR_PUBLIC_KEY';
+const EMAILJS_CONFIGURED = EMAILJS_SERVICE_ID.indexOf('YOUR_')!==0;
+if(typeof emailjs!=='undefined' && EMAILJS_CONFIGURED){ emailjs.init({publicKey:EMAILJS_PUBLIC_KEY}); }
+function sendViaEmailJS(params){
+  if(typeof emailjs==='undefined' || !EMAILJS_CONFIGURED) return Promise.reject('emailjs-not-configured');
+  return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params);
+}
 function initContact(winId){
   const w=document.getElementById(winId); if(!w) return;
   const statusEl=w.querySelector('#cf-status');
@@ -3163,13 +3347,16 @@ function initContact(winId){
       SFX.play('error');
       return;
     }
-    const body=encodeURIComponent(`${ct('contact_name')}: ${name}\n${ct('contact_email')}: ${email}\n\n${message}`);
-    const mailto=`mailto:mohzoubid@gmail.com?subject=${encodeURIComponent(subject||'Portfolio Contact')}&body=${body}`;
-    window.open(mailto,'_blank');
-    statusEl.style.color='#1E8A3C';
-    statusEl.textContent=ct('contact_success');
-    SFX.play('notify');
-    showNotification(ct('contact_notifyTitle'),ct('contact_notifyBody'));
+    const mailto=`mailto:mohzoubid@gmail.com?subject=${encodeURIComponent(subject||'Portfolio Contact')}&body=${encodeURIComponent(`${ct('contact_name')}: ${name}\n${ct('contact_email')}: ${email}\n\n${message}`)}`;
+    function done(){
+      statusEl.style.color='#1E8A3C';
+      statusEl.textContent=ct('contact_success');
+      SFX.play('notify');
+      showNotification(ct('contact_notifyTitle'),ct('contact_notifyBody'));
+    }
+    sendViaEmailJS({ from_name:name, from_email:email, subject:subject||'Portfolio Contact', message })
+      .then(done)
+      .catch(()=>{ window.open(mailto,'_blank'); done(); });
   });
 }
 
@@ -3227,12 +3414,15 @@ function openOrderForm(serviceKey){
       SFX.play('error');
       return;
     }
-    const body=encodeURIComponent(`${ct('contact_name')}: ${name}\n${ct('contact_email')}: ${email}\n\n${message}`);
-    const mailto=`mailto:mohzoubid@gmail.com?subject=${encodeURIComponent('Order: '+s.name)}&body=${body}`;
-    window.open(mailto,'_blank');
-    SFX.play('notify');
-    xpAlert(t('orderSuccessTitle'), t('orderSuccessBody'));
-    closeWindow(winId);
+    const mailto=`mailto:mohzoubid@gmail.com?subject=${encodeURIComponent('Order: '+s.name)}&body=${encodeURIComponent(`${ct('contact_name')}: ${name}\n${ct('contact_email')}: ${email}\n\n${message}`)}`;
+    function done(){
+      SFX.play('notify');
+      xpAlert(t('orderSuccessTitle'), t('orderSuccessBody'));
+      closeWindow(winId);
+    }
+    sendViaEmailJS({ from_name:name, from_email:email, subject:'Order: '+s.name, message:`Service: ${s.name}\n\n${message}` })
+      .then(done)
+      .catch(()=>{ window.open(mailto,'_blank'); done(); });
   });
 }
 
@@ -3298,19 +3488,46 @@ function initGallery(winId){
   function openFolder(folder){
     listEl.querySelectorAll('.proj-folder-item').forEach(it=>it.classList.toggle('active',it.dataset.key===folder.key));
     gridEl.innerHTML='';
-    for(let i=1;i<=folder.count;i++){
+    const srcs = (folder.images&&folder.images.length) ? folder.images : new Array(folder.count||0).fill(null);
+    srcs.forEach((src,idx)=>{
+      const i=idx+1;
+      const label=(folder.name[lang]||folder.name.ar)+' #'+i;
       const thumb=document.createElement('div');
       thumb.className='gallery-thumb';
-      const label=(folder.name[lang]||folder.name.ar)+' #'+i;
-      thumb.innerHTML=`<div class="gallery-thumb-img">${folder.emoji}</div><div class="gallery-thumb-label">${label}</div>`;
+      const imgBox=document.createElement('div');
+      imgBox.className='gallery-thumb-img';
+      imgBox.textContent=folder.emoji;
+      if(src){
+        // الإيموجي معروض افتراضياً (fallback)؛ نستبدله بالصورة فقط بعد نجاح التحميل فعلياً
+        const img=document.createElement('img');
+        img.alt=label; img.loading='lazy';
+        img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:3px';
+        img.addEventListener('load',()=>{ imgBox.textContent=''; imgBox.appendChild(img); },{once:true});
+        img.src=src;
+      }
+      const labelEl=document.createElement('div');
+      labelEl.className='gallery-thumb-label';
+      labelEl.textContent=label;
+      thumb.appendChild(imgBox); thumb.appendChild(labelEl);
+      thumb.setAttribute('role','button');
+      thumb.setAttribute('aria-label',label);
       thumb.addEventListener('click',()=>{
-        viewerImg.textContent=folder.emoji;
+        viewerImg.innerHTML='';
+        if(src){
+          const bigImg=document.createElement('img');
+          bigImg.src=src; bigImg.alt=label;
+          bigImg.style.cssText='max-width:100%;max-height:100%;object-fit:contain;border-radius:4px';
+          bigImg.addEventListener('error',()=>{ viewerImg.innerHTML=''; viewerImg.textContent=folder.emoji; },{once:true});
+          viewerImg.appendChild(bigImg);
+        } else {
+          viewerImg.textContent=folder.emoji;
+        }
         viewerLabel.textContent=label;
         viewer.classList.add('show');
         SFX.play('click');
       });
       gridEl.appendChild(thumb);
-    }
+    });
   }
   GALLERY_FOLDERS.forEach((f,i)=>{
     const el=document.createElement('div');
@@ -3329,27 +3546,61 @@ function initGallery(winId){
 ═══════════════════════════════════════════════ */
 function buildResumeContent(){
   const lang=currentLang||'ar';
+  const P = PERSONAL_INFO[lang] || PERSONAL_INFO.ar;
   const L = lang==='en' ? {
-    title:'Mohamed Zoubid', sub:'Computer Science Student — Algeria',
-    secEdu:'Education', secSkills:'Skills', secLang:'Languages', secInterests:'Interests',
-    edu1:'<b>Computer Science</b> — currently studying, Algeria',
-    sk:'C / C++ • Web (HTML/CSS/JS) • Adobe Photoshop • MS Office (Word, Excel, PowerPoint) • IBM SPSS',
-    lng:'Arabic (native) • English (good) • French (good)',
-    interests:'Game development • Music • Digital design • AI & Machine Learning'
+    secAbout:'About Me',
+    secEdu:'Education',
+    edu:[
+      `Baccalaureate, "Experimental Sciences" stream — Dada Mohammed High School — 2022`,
+      `Higher Technician diploma in "Accounting and Management" — Mebkhouti Lahcen Institute — 2025`,
+      `Bachelor's degree in "Information Systems" — Tahri Mohammed University, Bechar — 2027 (expected)`
+    ],
+    secExp:'Professional Experience',
+    exp:[
+      {title:'Frontend Developer (Technical Projects)', org:'Freelance / Personal', date:'2025 – 2026',
+       bullets:['Web Development: building modern, responsive user interfaces (HTML, CSS, Frameworks).','Technical Integration: converting designs into functional code, optimized for all browsers.']},
+      {title:'Financial Analysis Intern', org:'Sonelgaz', date:'2024 – 2025',
+       bullets:['Financial Analysis: contributed to financial statement analysis to support decision-making.','Practical Application: applied theoretical accounting and management knowledge within a complex industrial environment.']}
+    ],
+    secSkills:'Skills', sk:'Software: Microsoft Office (Word, PowerPoint, Excel), SQL Server  •  Programming Languages: Java, C, C++, HTML, CSS',
+    secLang:'Languages', lng:'Arabic: Native  •  French: Intermediate  •  English: Intermediate',
+    nat:'Nationality: Algerian', status:'Marital status: Single'
   } : lang==='fr' ? {
-    title:'Mohamed Zoubid', sub:'Étudiant en informatique — Algérie',
-    secEdu:'Formation', secSkills:'Compétences', secLang:'Langues', secInterests:'Centres d\'intérêt',
-    edu1:'<b>Informatique</b> — études en cours, Algérie',
-    sk:'C / C++ • Web (HTML/CSS/JS) • Adobe Photoshop • MS Office (Word, Excel, PowerPoint) • IBM SPSS',
-    lng:'Arabe (langue maternelle) • Anglais (bon niveau) • Français (bon niveau)',
-    interests:'Développement de jeux • Musique • Design numérique • IA & Machine Learning'
+    secAbout:'À propos de moi',
+    secEdu:'Formation',
+    edu:[
+      `Baccalauréat, filière "Sciences expérimentales" — Lycée Dada Mohammed — 2022`,
+      `Technicien supérieur en "Comptabilité et gestion" — Institut Mebkhouti Lahcen — 2025`,
+      `Licence en "Systèmes informatiques" — Université Tahri Mohammed, Béchar — 2027 (en cours)`
+    ],
+    secExp:'Expérience professionnelle',
+    exp:[
+      {title:'Développeur Frontend (Projets techniques)', org:'Freelance / Personnel', date:'2025 – 2026',
+       bullets:[`Développement Web : création d'interfaces utilisateur modernes et responsives (HTML, CSS, Frameworks).`,`Intégration technique : conversion de designs en code fonctionnel, optimisé pour tous les navigateurs.`]},
+      {title:'Stagiaire en Analyse financière', org:'Sonelgaz', date:'2024 – 2025',
+       bullets:[`Analyse financière : contribution à l'analyse des états financiers pour soutenir la prise de décision.`,`Application pratique : application des connaissances théoriques en comptabilité et gestion au sein d'un environnement industriel complexe.`]}
+    ],
+    secSkills:'Compétences', sk:'Logiciels : Microsoft Office (Word, PowerPoint, Excel), SQL Server  •  Langages de programmation : Java, C, C++, HTML, CSS',
+    secLang:'Langues', lng:'Arabe : langue maternelle  •  Français : intermédiaire  •  Anglais : intermédiaire',
+    nat:'Nationalité : Algérienne', status:'État civil : Célibataire'
   } : {
-    title:'محمد زوبيد', sub:'طالب إعلام آلي — الجزائر',
-    secEdu:'التعليم', secSkills:'المهارات', secLang:'اللغات', secInterests:'الاهتمامات',
-    edu1:'<b>إعلام آلي</b> — طالب حالياً، الجزائر',
-    sk:'C / C++ • تطوير الويب (HTML/CSS/JS) • Adobe Photoshop • MS Office (Word, Excel, PowerPoint) • IBM SPSS',
-    lng:'العربية (لغة أم) • الإنجليزية (جيد) • الفرنسية (جيد)',
-    interests:'تطوير الألعاب • الموسيقى • التصميم الرقمي • الذكاء الاصطناعي والتعلم الآلي'
+    secAbout:'نبذة عني',
+    secEdu:'التعليم',
+    edu:[
+      'بكالوريا شعبة "علوم تجريبية" — ثانوية دادا محمد — 2022',
+      'تقني سامي في "المحاسبة والتسيير" — معهد مبخوتي لحسن — 2025',
+      'ليسانس في "نظم المعلومات" — جامعة طاهري محمد، بشار — 2027 (متوقع)'
+    ],
+    secExp:'الخبرة المهنية',
+    exp:[
+      {title:'مطوّر Frontend (مشاريع تقنية)', org:'فريلانس / شخصي', date:'2025 – 2026',
+       bullets:['تطوير الويب: بناء واجهات مستخدم حديثة ومتجاوبة (HTML, CSS, Frameworks)','التكامل التقني: تحويل التصاميم إلى كود فعّال، محسّن لجميع المتصفحات']},
+      {title:'متدرب في التحليل المالي', org:'Sonelgaz', date:'2024 – 2025',
+       bullets:['التحليل المالي: المساهمة في تحليل القوائم المالية لدعم اتخاذ القرار','التطبيق العملي: تطبيق المعارف النظرية في المحاسبة والتسيير ضمن بيئة صناعية معقدة']}
+    ],
+    secSkills:'المهارات', sk:'البرمجيات: Microsoft Office (Word, PowerPoint, Excel)، SQL Server  •  لغات البرمجة: Java, C, C++, HTML, CSS',
+    secLang:'اللغات', lng:'العربية: لغة أم  •  الفرنسية: متوسط  •  الإنجليزية: متوسط',
+    nat:'الجنسية: جزائرية', status:'الحالة العائلية: أعزب'
   };
   return `<div class="resume-body">
     <div class="resume-toolbar">
@@ -3359,11 +3610,26 @@ function buildResumeContent(){
     </div>
     <div class="resume-doc-wrap">
       <div class="resume-doc" id="resume-doc">
-        <h1>${L.title}</h1>
-        <h2>${L.sub}</h2>
+        <h1>${P.name}</h1>
+        <h2>${P.sub}</h2>
+        <div class="resume-doc-contact">
+          <span>📞 ${P.phone}</span><span>✉️ ${P.email}</span><span>📍 ${P.addr}</span>
+        </div>
+        <div class="resume-doc-section">
+          <div class="resume-doc-section-title">👤 ${L.secAbout}</div>
+          <div class="resume-doc-item">${P.about}</div>
+        </div>
+        <div class="resume-doc-section">
+          <div class="resume-doc-section-title">💼 ${L.secExp}</div>
+          ${L.exp.map(j=>`<div class="resume-doc-job">
+            <div class="resume-doc-job-head"><span class="resume-doc-job-title">${j.title}</span><span class="resume-doc-job-date">${j.date}</span></div>
+            <div class="resume-doc-job-org">${j.org}</div>
+            <ul>${j.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
+          </div>`).join('')}
+        </div>
         <div class="resume-doc-section">
           <div class="resume-doc-section-title">🎓 ${L.secEdu}</div>
-          <div class="resume-doc-item">${L.edu1}</div>
+          ${L.edu.map(e=>`<div class="resume-doc-item">${e}</div>`).join('')}
         </div>
         <div class="resume-doc-section">
           <div class="resume-doc-section-title">🛠️ ${L.secSkills}</div>
@@ -3373,9 +3639,8 @@ function buildResumeContent(){
           <div class="resume-doc-section-title">🌍 ${L.secLang}</div>
           <div class="resume-doc-item">${L.lng}</div>
         </div>
-        <div class="resume-doc-section">
-          <div class="resume-doc-section-title">⭐ ${L.secInterests}</div>
-          <div class="resume-doc-item">${L.interests}</div>
+        <div class="resume-doc-footer">
+          <span>${L.nat}</span><span>${L.status}</span>
         </div>
       </div>
     </div>
@@ -3399,8 +3664,20 @@ function initResume(winId){
       setTimeout(()=>iframe.remove(),1000);
     },300);
   }
+  function downloadPdf(){
+    const el=w.querySelector('#resume-doc');
+    if(typeof html2pdf==='undefined'){ printDoc(); return; } // تعذّر تحميل المكتبة (لا إنترنت مثلاً) → نستخدم الطباعة كبديل
+    const fileName=(currentLang==='ar'?'زوبيد-محمد-CV':'Zoubid-Mohammed-CV')+'.pdf';
+    html2pdf().set({
+      margin:8,
+      filename:fileName,
+      image:{type:'jpeg',quality:0.98},
+      html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},
+      jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
+    }).from(el).save();
+  }
   w.querySelector('#resume-print').addEventListener('click',()=>{ SFX.play('click'); printDoc(); });
-  w.querySelector('#resume-download').addEventListener('click',()=>{ SFX.play('click'); printDoc(); });
+  w.querySelector('#resume-download').addEventListener('click',()=>{ SFX.play('click'); downloadPdf(); });
 }
 
 /* ═══════════════════════════════════════════════
