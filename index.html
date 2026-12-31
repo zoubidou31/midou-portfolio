@@ -4368,7 +4368,7 @@ if(currentWP!==0) applyWallpaper(currentWP);
 .gta-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:3vh}
 .gta-tab{padding:8px 18px;border-radius:999px;font-weight:800;letter-spacing:.1em;cursor:pointer;color:#cfc8ee;font-size:clamp(13px,2vmin,18px)}
 .gta-tab.sel{background:#fff;color:#000}
-.gta-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:4vw}
+.gta-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:4vw}.gta-list{max-height:52vh;overflow-y:auto;padding-right:8px}.gta-seg{display:flex;gap:4px;margin:14px 16px}.gta-seg i{width:34px;height:14px;background:rgba(255,255,255,.22);display:block}.gta-seg i.on{background:#ff8fab}
 .gta-side{color:#cfc8ee;font-size:clamp(14px,2.2vmin,19px);line-height:1.55;border-left:1px solid rgba(255,255,255,.18);padding-left:2vw}
 .gta-chips{position:absolute;right:4%;bottom:5%;z-index:3;display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;font-weight:700;letter-spacing:.06em}
 .gta-chips span{display:flex;gap:8px;align-items:center;cursor:pointer}
@@ -4503,7 +4503,7 @@ function renderWizard(step){
   }
   const s=wizardSteps[step];
   el.innerHTML='<div class="gta-menu-bg"></div><div class="gta-watermark">VI</div><div class="gta-menu"><h2 class="gta-h">'+s.h+'</h2>'
-  +s.opts.map((o,i)=>'<div class="gta-row'+(i===0?' sel':'')+'" data-opt="'+i+'"><span>'+o+'</span><span>&lt; &gt;</span></div>').join('')
+  +s.opts.map((o,i)=>'<div class="gta-row'+(i===0?' sel':'')+'" data-opt="'+i+'"><span>'+o+'</span><span>&lt; &gt;</span></div>'+(step===3&&i===0?'<div class="gta-seg">'+'<i class="on"></i>'.repeat(5)+'<i></i>'.repeat(5)+'</div>':'')).join('')
   +'<p class="gta-desc">'+s.desc+'</p></div>'
   +chips([['continue','Continue','Enter']].concat(step>0?[['back','Back','Esc']]:[]));
   show('wizard');
@@ -4513,20 +4513,20 @@ function renderWizard(step){
   bindChips(el,c=>c==='continue'?renderWizard(step+1):renderWizard(step-1));
 }
 const settingsData={
- 'CONTROLLER':[['Control Scheme','Standard'],['Invert Look','Off'],['Vibration','On'],['Trigger Effect','On'],['Sprint','Hold'],['Vehicle Camera Height','Medium']],
- 'GAMEPLAY':[['Difficulty','Normal'],['Aim Assist','Standard'],['Camera Shake','On'],['Subtitles','On'],['Language','English (UK)'],['Auto Save','On']],
- 'DISPLAY':[['Display Mode','Performance Mode'],['Resolution','Native'],['HDR','On'],['Brightness','5'],['Motion Blur','On'],['Film Grain','On']],
- 'UI':[['HUD','On'],['Minimap','Classic'],['Minimap Size','Normal'],['Wanted Level','On'],['Weapon Wheel','On'],['Tutorial Messages','On']],
- 'CAMERA':[['Field of View','75'],['Camera Height','Medium'],['Camera Distance','Medium'],['First Person','Off'],['Auto Center Camera','On'],['Photo Mode Grid','Off']],
- 'AUDIO':[['Master Volume','100'],['Music Volume','90'],['SFX Volume','100'],['Dialogue Volume','100'],['Radio Station','Vice FM'],['Audio Output','Stereo']]
+ 'CONTROLLER':[['Control Scheme','Standard'],['Invert Look','Off'],['Vibration','On'],['Trigger Effect','On'],['Left Stick Deadzone','10'],['Right Stick Deadzone','10'],['Sprint','Hold'],['Vehicle Camera Height','Medium'],['Move','W A S D'],['Look Around','Mouse'],['Jump','Space'],['Enter Vehicle','F'],['Interact','E'],['Reload','R']],
+ 'GAMEPLAY':[['Difficulty','Normal'],['Aim Assist','Standard'],['Free Aim Assist','Light'],['Aim Sensitivity','5'],['Camera Sensitivity','5'],['Camera Shake','On'],['Subtitles','On'],['Language','English (UK)'],['Auto Save','On'],['Skip Cutscenes','Ask'],['Blood Effects','On'],['Quick Weapon Select','On']],
+ 'DISPLAY':[['Display Mode','Performance Mode'],['Resolution','Native'],['HDR','On'],['Brightness','5'],['Motion Blur','On'],['Film Grain','On'],['Chromatic Aberration','On'],['Vignette','On'],['Lens Flare','On'],['Depth of Field','On']],
+ 'UI':[['HUD','On'],['Minimap','Classic'],['Minimap Size','Normal'],['Compass','Off'],['Wanted Level','On'],['Weapon Wheel','On'],['Interaction Prompts','On'],['Tutorial Messages','On']],
+ 'CAMERA':[['Field of View','75'],['Camera Height','Medium'],['Camera Distance','Medium'],['First Person','Off'],['Auto Center Camera','On'],['Aim Zoom','On'],['Photo Mode Grid','Off']],
+ 'AUDIO':[['Master Volume','100'],['Music Volume','90'],['SFX Volume','100'],['Dialogue Volume','100'],['Radio Volume','80'],['Audio Output','Stereo'],['Radio Station','Vice FM'],['Mute in Background','Off']]
 };
 function renderSettings(tab){
   const el=$('gta-settings');
   el.innerHTML='<div class="gta-menu-bg"></div><div class="gta-watermark">VI</div><div class="gta-menu"><h2 class="gta-h">Settings</h2>'
   +'<div class="gta-tabs">'+Object.keys(settingsData).map(t=>'<span class="gta-tab'+(t===tab?' sel':'')+'" data-tab="'+t+'">'+t+'</span>').join('')+'</div>'
-  +'<div class="gta-cols"><div>'+settingsData[tab].map((r,i)=>'<div class="gta-row'+(i===0?' sel':'')+'" data-set="'+i+'"><span>'+r[0]+'</span><span class="val">&lt; '+r[1]+' &gt;</span></div>').join('')+'</div>'
+  +'<div class="gta-cols"><div class="gta-list">'+settingsData[tab].map((r,i)=>'<div class="gta-row'+(i===0?' sel':'')+'" data-set="'+i+'"><span>'+r[0]+'</span><span class="val">&lt; '+r[1]+' &gt;</span></div>').join('')+'</div>'
   +'<div class="gta-side" id="gta-set-desc">Adjust '+settingsData[tab][0][0].toLowerCase()+' for your play style. Changes apply immediately.</div></div></div>'
-  +chips([['select','Select','Enter'],['back','Back','Esc'],['prev','Previous Tab','Q'],['next','Next Tab','E']]);
+  +chips([['select','Select','Enter'],['back','Back','Esc'],['prev','Previous Tab','Q'],['next','Next Tab','E'],['reset','Reset Defaults','R']]);
   show('settings');
   el.querySelectorAll('[data-tab]').forEach(t=>t.addEventListener('click',()=>renderSettings(t.dataset.tab)));
   el.querySelectorAll('[data-set]').forEach(r=>r.addEventListener('click',()=>{
