@@ -4618,6 +4618,21 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'){
     if(stage==='loading')startLoading();
     else if(stage==='title')renderIntro();
+    else if(stage==='terms'){
+      document.querySelectorAll('#gta-terms [data-term]').forEach(r=>{if(!r.classList.contains('sel'))r.click();});
+      const chip=document.querySelector('#gta-terms [data-chip]:not(.off)');
+      if(chip)chip.click();
+    }
+    else if(stage==='legal'){
+      const photo=document.querySelector('#gta-legal [data-legal="photo"]');
+      if(photo)photo.click();
+      const chip=document.querySelector('#gta-legal [data-chip]:not(.off)');
+      if(chip)chip.click();
+    }
+    else{
+      const chip=document.querySelector('#gta-'+stage+' [data-chip]:not(.off)');
+      if(chip)chip.click();
+    }
   }
 });
 })();
