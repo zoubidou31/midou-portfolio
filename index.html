@@ -4321,9 +4321,10 @@ if(currentWP!==0) applyWallpaper(currentWP);
 body.desktop-mode #mobile-screen{display:none !important}
 body.desktop-mode #loading-screen,body.desktop-mode #welcome-screen,body.desktop-mode #wallpaper,body.desktop-mode #desktop-icons,body.desktop-mode #windows-layer,body.desktop-mode #taskbar{display:block !important}
 body.desktop-mode #taskbar{display:flex !important}
-#gta-game{position:fixed;inset:0;width:100dvw;height:100dvh;z-index:99999;background:#0a0620;color:#fff;font-family:'Arial Narrow',Arial,sans-serif;display:none;overflow:hidden}
+#gta-game{position:fixed;inset:0;width:100dvw;height:100dvh;z-index:99999;background:#000;color:#fff;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;display:none;overflow:hidden}
 #gta-game.on{display:block}
 #gta-game *{box-sizing:border-box}
+#gta-stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:#29273c;overflow:hidden}
 .gta-scene{position:absolute;inset:0;display:none}
 .gta-scene.on{display:block}
 .gta-art{position:absolute;inset:0;background:linear-gradient(160deg,#ffd9a0,#ff7e9d 30%,#7b2ff7 65%,#120338)}
@@ -4339,93 +4340,94 @@ body.desktop-mode #taskbar{display:flex !important}
 .gta-vi-txt{font-weight:900;letter-spacing:-.05em;background:linear-gradient(180deg,#4cc9f0,#4361ee 22%,#e8547a 52%,#ff7e9d 72%,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
 .gta-stack{position:absolute;left:26%;top:16%;font-weight:900;line-height:.95;text-transform:lowercase;color:#fff;-webkit-text-stroke:1.5px #000;text-shadow:2px 2px 0 #000}
 .gta-load-logo{position:absolute;left:3.1%;top:5.9%;z-index:3}
-.gta-load-logo .gta-vi-txt{font-size:15.7vh}
-.gta-load-logo .gta-stack{font-size:3.4vh}
+.gta-load-logo .gta-vi-txt{font-size:169.6px}
+.gta-load-logo .gta-stack{font-size:36.7px}
 .gta-load-ui{position:absolute;left:2%;bottom:2.6%;z-index:3;text-shadow:0 2px 8px #000}
-.gta-load-line{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.1em;font-size:3.1vh}
-.gta-spin{width:1.8vw;height:1.8vw;min-width:18px;min-height:18px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:gtaSpin .8s linear infinite}
+.gta-load-line{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.1em;font-size:33.5px}
+.gta-spin{width:34.6px;height:34.6px;min-width:18px;min-height:18px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:gtaSpin .8s linear infinite}
 @keyframes gtaSpin{to{transform:rotate(360deg)}}
-.gta-load-status{font-size:2.3vh;margin-top:.6vh;opacity:.95}
-.gta-ready{position:absolute;left:50%;bottom:1.8%;transform:translateX(-50%);z-index:3;text-align:center;font-weight:800;letter-spacing:.22em;font-size:1.9vh;text-shadow:0 2px 8px #000}
-.gta-ready::after{content:'▾';display:block;font-size:1.6vh}
+.gta-load-status{font-size:24.8px;margin-top:.64.8px;opacity:.95}
+.gta-ready{position:absolute;left:50%;bottom:1.8%;transform:translateX(-50%);z-index:3;text-align:center;font-weight:800;letter-spacing:.22em;font-size:20.5px;text-shadow:0 2px 8px #000}
+.gta-ready::after{content:'▾';display:block;font-size:17.3px}
 .gta-progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25);z-index:4}
 .gta-progress i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
-.gta-start-pill{position:absolute;right:.8%;bottom:2%;z-index:3;width:9.7vw;min-width:150px;height:4.7vh;min-height:42px;background:#fff;color:#000;border:0;border-radius:6px;font:900 2.2vh 'Arial Narrow',Arial;letter-spacing:.14em;cursor:pointer;display:none;align-items:center;justify-content:center;gap:10px}
+.gta-start-pill{position:absolute;right:.8%;bottom:2%;z-index:3;width:186.2px;min-width:150px;height:50.8px;min-height:42px;background:#fff;color:#000;border:0;border-radius:6px;font:900 23.8px 'Arial Narrow',Arial;letter-spacing:.14em;cursor:pointer;display:none;align-items:center;justify-content:center;gap:10px}
 .gta-start-pill.on{display:flex}
-.gta-key{border:1.5px solid currentColor;border-radius:4px;padding:1px 8px;font-size:1.7vh;letter-spacing:0;font-weight:700}
+.gta-key{border:1.5px solid currentColor;border-radius:4px;padding:1px 8px;font-size:18.4px;letter-spacing:0;font-weight:700}
 .gta-title-logo{position:absolute;left:50%;top:28.7%;transform:translateX(-50%);z-index:2;text-align:center}
-.gta-title-logo .gta-vi-txt{font-size:56.8vh}
-.gta-title-logo .gta-stack{font-size:12.5vh;left:24%;top:13%}
+.gta-title-logo .gta-vi-txt{font-size:613.4px}
+.gta-title-logo .gta-stack{font-size:135.0px;left:24%;top:13%}
 .gta-darkveil{position:absolute;inset:0;background:rgba(24,0,54,.45);z-index:1}
-.gta-play{position:absolute;left:50%;bottom:4.1%;transform:translateX(-50%);z-index:3;width:18.8vw;min-width:240px;height:5.2vh;min-height:48px;background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:8px;font:800 2.4vh 'Arial Narrow',Arial;letter-spacing:.18em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:14px}
+.gta-play{position:absolute;left:50%;bottom:4.1%;transform:translateX(-50%);z-index:3;width:361.0px;min-width:240px;height:56.2px;min-height:48px;background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:8px;font:800 25.9px 'Arial Narrow',Arial;letter-spacing:.18em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:14px}
 .gta-play:hover{background:#fff;color:#000}
-.gta-corner{position:absolute;bottom:1.6%;z-index:3;font-size:2.1vh;font-weight:700;letter-spacing:.06em;text-shadow:0 2px 6px #000}
+.gta-corner{position:absolute;bottom:1.6%;z-index:3;font-size:22.7px;font-weight:700;letter-spacing:.06em;text-shadow:0 2px 6px #000}
 .gta-corner.l{left:2.1%}.gta-corner.r{right:2.3%}
-.gta-shell{position:absolute;inset:0;background:linear-gradient(135deg,#120338 0%,#3a0ca3 55%,#b5179e 130%)}
+.gta-shell{position:absolute;inset:0;background:linear-gradient(135deg,#2c1a33 0%,#49314f 55%,#6d4460 130%)}
 .gta-shell::after{content:'';position:absolute;right:0;bottom:0;width:46%;height:44%;background:radial-gradient(ellipse at bottom right,rgba(0,0,0,.55),transparent 70%)}
-.gta-watermark{position:absolute;right:-3%;top:50%;transform:translateY(-50%);font-size:72vh;font-weight:900;color:rgba(255,255,255,.045);line-height:1;pointer-events:none}
-.gta-chips{position:absolute;right:4%;bottom:2.6%;z-index:5;display:flex;gap:22px;font-weight:800;letter-spacing:.1em;font-size:2vh}
+.gta-watermark{position:absolute;right:-3%;top:50%;transform:translateY(-50%);font-size:777.6px;font-weight:900;color:rgba(255,255,255,.045);line-height:1;pointer-events:none}
+.gta-chips{position:absolute;right:4%;bottom:2.6%;z-index:5;display:flex;gap:22px;font-weight:800;letter-spacing:.1em;font-size:21.6px}
 .gta-chips span{display:flex;gap:9px;align-items:center;cursor:pointer;text-transform:uppercase}
 .gta-chips .off{opacity:.35;pointer-events:none}
-.gta-wiz-head{position:absolute;left:0;right:0;top:42.2%;z-index:2;text-align:center;font-size:5.8vh;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.gta-wiz-head{position:absolute;left:0;right:0;top:42.2%;z-index:2;text-align:center;font-size:62.6px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .gta-wiz-div{position:absolute;left:36.5%;width:27%;top:49.8%;height:1px;background:rgba(255,255,255,.55);z-index:2}
-.gta-wiz-sel{position:absolute;left:36.5%;width:27%;top:51.6%;height:3.5vh;z-index:2;display:flex;align-items:center;justify-content:space-between;font-size:2.5vh;font-weight:700}
-.gta-chev{width:1.6vw;height:1.6vw;min-width:24px;min-height:24px;border:1.5px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
-.gta-dots{position:absolute;left:0;right:0;top:56.8%;z-index:2;text-align:center;letter-spacing:8px;font-size:1.6vh}
-.gta-wiz-desc{position:absolute;left:7%;bottom:2.6%;z-index:2;font-size:2.3vh;max-width:55%}
-.gta-wiz-preview{position:absolute;left:7%;bottom:6.7%;width:15.9vw;height:18.8vh;z-index:2;border:1.5px solid rgba(255,255,255,.8);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:6vh;background:rgba(0,0,0,.25)}
-.gta-bright-bg{position:absolute;inset:0;background:#6b6f5e}
-.gta-bright-panel{position:absolute;left:7%;top:2.6%;width:24.1vw;min-width:300px;height:28.2vh;z-index:2;background:rgba(10,10,40,.92);padding:2.4vh 1.4vw}
-.gta-bright-panel h3{margin:0 0 1.6vh;font-size:3vh;letter-spacing:.08em;text-transform:uppercase}
-.gta-bright-row{background:linear-gradient(90deg,#fff,#cfd4ff);color:#000;padding:1.4vh 1vw;font-weight:800;font-size:2.4vh}
-.gta-bright-track{height:6px;background:rgba(0,0,0,.25);margin-top:1.2vh}
+.gta-wiz-sel{position:absolute;left:36.5%;width:27%;top:51.6%;height:37.8px;z-index:2;display:flex;align-items:center;justify-content:space-between;font-size:27.0px;font-weight:700}
+.gta-chev{width:30.7px;height:30.7px;min-width:24px;min-height:24px;border:1.5px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.gta-dots{position:absolute;left:0;right:0;top:56.8%;z-index:2;text-align:center;letter-spacing:8px;font-size:17.3px}
+.gta-wiz-desc{position:absolute;left:7%;bottom:2.6%;z-index:2;font-size:24.8px;max-width:55%}
+.gta-wiz-preview{position:absolute;left:7%;bottom:6.7%;width:305.3px;height:203.0px;z-index:2;border:1.5px solid rgba(255,255,255,.8);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:64.8px;background:rgba(0,0,0,.25)}
+.gta-bright-bg{position:absolute;inset:0;background:#404040}
+.gta-bright-panel{position:absolute;left:7%;top:2.6%;width:462.7px;min-width:300px;height:304.6px;z-index:2;background:rgba(10,10,40,.92);padding:25.9px 26.9px}
+.gta-bright-panel h3{margin:0 0 17.3px;font-size:32.4px;letter-spacing:.08em;text-transform:uppercase}
+.gta-bright-row{background:linear-gradient(90deg,#fff,#cfd4ff);color:#000;padding:15.1px 19.2px;font-weight:800;font-size:25.9px}
+.gta-bright-track{height:6px;background:rgba(0,0,0,.25);margin-top:13.0px}
 .gta-bright-track i{display:block;height:100%;width:50%;background:#ff5e8a}
-.gta-bright-star{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:17.7vw;height:32.3vh;z-index:1;background:#000;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:16vh;color:rgba(255,255,255,.16)}
+.gta-bright-star{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:339.8px;height:348.8px;z-index:1;background:#000;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:172.8px;color:rgba(255,255,255,.16)}
 .gta-finish-bg{position:absolute;inset:0;background:linear-gradient(100deg,#073b4c 0%,#118ab2 62%,#06d6a0 130%)}
-.gta-finish-txt{position:absolute;left:27.9%;top:31.8%;width:33vw;z-index:2}
-.gta-finish-txt h2{font-size:5.4vh;margin:0 0 2vh;letter-spacing:.06em;text-transform:uppercase}
-.gta-finish-txt p{font-size:2.7vh;line-height:1.5}
-.gta-head{position:absolute;left:7%;top:2.9%;z-index:2;font-size:3.4vh;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.gta-finish-txt{position:absolute;left:27.9%;top:31.8%;width:633.6px;z-index:2}
+.gta-finish-txt h2{font-size:58.3px;margin:0 0 21.6px;letter-spacing:.06em;text-transform:uppercase}
+.gta-finish-txt p{font-size:29.2px;line-height:1.5}
+.gta-head{position:absolute;left:7%;top:2.9%;z-index:2;font-size:36.7px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .gta-tabs{position:absolute;left:7%;top:7.3%;z-index:2;display:flex;gap:6px;align-items:center}
-.gta-tab{transform:skewX(-14deg);padding:.7vh 1.3vw;font-weight:800;letter-spacing:.08em;font-size:2vh;cursor:pointer;color:#e6e0ff;background:rgba(255,255,255,.08)}
+.gta-tab{transform:skewX(-14deg);padding:.75.6px 25.0px;font-weight:800;letter-spacing:.08em;font-size:21.6px;cursor:pointer;color:#e6e0ff;background:rgba(255,255,255,.08)}
 .gta-tab span{display:inline-block;transform:skewX(14deg)}
 .gta-tab.sel{background:#fff;color:#000}
-.gta-list{position:absolute;left:7%;top:13%;width:43.4vw;max-height:64vh;overflow-y:auto;z-index:2;padding-right:10px}
-.gta-row{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:6vh;padding:.8vh 1vw;font-size:2.4vh;font-weight:700;letter-spacing:.04em;cursor:pointer;color:#efeaff}
+.gta-list{position:absolute;left:7%;top:13%;width:833.3px;max-height:691.2px;overflow-y:auto;z-index:2;padding-right:10px}
+.gta-row{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64.8px;padding:.86.4px 19.2px;font-size:25.9px;font-weight:700;letter-spacing:.04em;cursor:pointer;color:#efeaff}
 .gta-row.sel{background:linear-gradient(90deg,#fff,#d8dcff);color:#000}
 .gta-row .val{color:#b7aede;font-weight:600;white-space:nowrap}
 .gta-row.sel .val{color:#333}
-.gta-pane{position:absolute;left:60.2%;top:17.7%;width:30.7vw;z-index:2}
-.gta-pane h3{margin:0;font-size:3vh;letter-spacing:.06em;text-transform:uppercase}
-.gta-pane hr{border:0;border-top:2px solid #ff5e8a;margin:1.4vh 0}
-.gta-pane p{font-size:2.7vh;line-height:1.55;color:#e6e0ff}
-.gta-legal-list{position:absolute;left:7%;top:16%;width:33.4vw;z-index:2}
-.gta-outline-btn{position:absolute;left:7%;width:20.3vw;min-width:220px;height:5.8vh;z-index:2;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);font:800 2.4vh 'Arial Narrow',Arial;letter-spacing:.14em;cursor:pointer;text-transform:uppercase}
+.gta-pane{position:absolute;left:60.2%;top:17.7%;width:589.4px;z-index:2}
+.gta-pane h3{margin:0;font-size:32.4px;letter-spacing:.06em;text-transform:uppercase}
+.gta-pane hr{border:0;border-top:2px solid #ff5e8a;margin:15.1px 0}
+.gta-pane p{font-size:29.2px;line-height:1.55;color:#e6e0ff}
+.gta-legal-list{position:absolute;left:7%;top:16%;width:641.3px;z-index:2}
+.gta-outline-btn{position:absolute;left:7%;width:389.8px;min-width:220px;height:62.6px;z-index:2;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);font:800 25.9px 'Arial Narrow',Arial;letter-spacing:.14em;cursor:pointer;text-transform:uppercase}
 .gta-outline-btn.ready{background:linear-gradient(90deg,#fff,#d8dcff);color:#000;border-color:#fff}
 .gta-outline-btn:disabled{opacity:.45;cursor:default}
-.gta-count-ring{position:absolute;right:7%;bottom:2.6%;z-index:3;width:3vw;height:3vw;min-width:44px;min-height:44px;border:2px solid #ff5e8a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:2.4vh}
-.gta-terms-col{position:absolute;left:7%;top:16%;width:33.4vw;z-index:2}
-.gta-terms-col h4{margin:2.6vh 0 1vh;font-size:2.6vh;letter-spacing:.1em}
-.gta-checkrow{display:flex;gap:14px;align-items:center;padding:1.6vh 1vw;font-size:2.4vh;font-weight:700;cursor:pointer}
+.gta-count-ring{position:absolute;right:7%;bottom:2.6%;z-index:3;width:57.6px;height:57.6px;min-width:44px;min-height:44px;border:2px solid #ff5e8a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:25.9px}
+.gta-terms-col{position:absolute;left:7%;top:16%;width:641.3px;z-index:2}
+.gta-terms-col h4{margin:28.1px 0 10.8px;font-size:28.1px;letter-spacing:.1em}
+.gta-checkrow{display:flex;gap:14px;align-items:center;padding:17.3px 19.2px;font-size:25.9px;font-weight:700;cursor:pointer}
 .gta-checkrow.sel{background:linear-gradient(90deg,#fff,#d8dcff);color:#000}
-.gta-check{width:1.5vw;height:1.5vw;min-width:22px;min-height:22px;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;flex:none}
-.gta-rotate{background:linear-gradient(180deg,#7b2ff7,#3a0ca3 70%,#240046);display:none;align-items:center;justify-content:center;flex-direction:column;gap:4vh;z-index:8}
+.gta-check{width:28.8px;height:28.8px;min-width:22px;min-height:22px;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;flex:none}
+.gta-rotate{position:fixed;inset:0;width:100dvw;height:100dvh;background:#503457;display:none;align-items:center;justify-content:center;flex-direction:column;gap:43.2px;z-index:8}
 .gta-rotate.on{display:flex}
-.gta-phone{font-size:20vh;animation:gtaTilt 1.6s ease-in-out infinite alternate}
+.gta-phone{font-size:216.0px;animation:gtaTilt 1.6s ease-in-out infinite alternate}
 @keyframes gtaTilt{from{transform:rotate(-24deg)}to{transform:rotate(38deg)}}
-.gta-rotate h2{font-size:9vh;z-index:2;font-weight:900;margin:0;text-align:center;-webkit-text-stroke:2px #000;text-shadow:4px 4px 0 #000}
-.gta-stars{display:flex;gap:3vw;justify-content:center;padding-top:44vh;font-size:8vh}
-.gta-neon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:52vh;font-weight:900;color:transparent;-webkit-text-stroke:3px #ff8fab;text-shadow:0 0 34px rgba(255,84,150,.85);animation:gtaPush 3.4s ease forwards;z-index:2}
+.gta-rotate h2{font-size:97.2px;z-index:2;font-weight:900;margin:0;text-align:center;-webkit-text-stroke:2px #000;text-shadow:4px 4px 0 #000}
+.gta-stars{display:flex;gap:57.6px;justify-content:center;padding-top:475.2px;font-size:86.4px}
+.gta-neon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:561.6px;font-weight:900;color:transparent;-webkit-text-stroke:3px #ff8fab;text-shadow:0 0 34px rgba(255,84,150,.85);animation:gtaPush 3.4s ease forwards;z-index:2}
 @keyframes gtaPush{from{transform:scale(.82);opacity:.35}to{transform:scale(1.08);opacity:1}}
 .gta-video-wrap{position:absolute;inset:0;background:#000}
 .gta-video-wrap iframe{width:100%;height:100%;border:0}
-.gta-count{position:absolute;left:2%;bottom:5%;z-index:3;font-weight:900;letter-spacing:.14em;text-shadow:0 2px 8px #000;pointer-events:none;font-size:2.2vh}
-.gta-count b{display:block;font-size:4.6vh}
+.gta-count{position:absolute;left:2%;bottom:5%;z-index:3;font-weight:900;letter-spacing:.14em;text-shadow:0 2px 8px #000;pointer-events:none;font-size:23.8px}
+.gta-count b{display:block;font-size:49.7px}
 .gta-exit{position:absolute;top:12px;right:12px;z-index:9;background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:50%;width:38px;height:38px;font-size:17px;cursor:pointer}
-@media (max-width:900px){.gta-pane{display:none}.gta-list,.gta-legal-list,.gta-terms-col{width:84vw}.gta-wiz-sel{left:16%;width:68%}.gta-wiz-div{left:16%;width:68%}}
+@media (max-width:900px){.gta-pane{display:none}.gta-list,.gta-legal-list,.gta-terms-col{width:1612.8px}.gta-wiz-sel{left:16%;width:68%}.gta-wiz-div{left:16%;width:68%}}
 </style>
 <div id="gta-game" aria-label="GTA VI prank game">
 <button class="gta-exit" id="gta-exit" aria-label="Exit">✕</button>
+<div id="gta-stage">
 <div class="gta-scene gta-rotate" id="gta-rotate">
 <svg width="34vmin" height="34vmin" viewBox="0 0 200 200"><g transform="rotate(-18 100 100)"><rect x="72" y="28" width="56" height="112" rx="10" fill="#111" stroke="#fff" stroke-width="4"/><rect x="80" y="42" width="40" height="84" fill="#2b0654"/><circle cx="100" cy="132" r="4" fill="#fff"/></g><path d="M42 150 A78 78 0 0 1 150 52" fill="none" stroke="#ff5e8a" stroke-width="7" stroke-linecap="round"/><path d="M150 34 L154 58 L130 52 Z" fill="#ff5e8a"/><text x="146" y="150" font-size="34" fill="#fff">★</text></svg>
 <h2>ROTATE TO<br>LANDSCAPE</h2>
@@ -4441,6 +4443,7 @@ body.desktop-mode #taskbar{display:flex !important}
 <div class="gta-scene" id="gta-opening"></div>
 <div class="gta-scene" id="gta-reveal"></div>
 </div>
+</div>
 <script>
 (function(){
 const $=id=>document.getElementById(id),game=$('gta-game');
@@ -4452,7 +4455,8 @@ function later(fn,ms){timers.push(setTimeout(fn,ms));}
 function clearTimers(){timers.forEach(t=>{clearTimeout(t);clearInterval(t);});timers=[];}
 const DESKTOP_MODE=new URLSearchParams(location.search).has('desktop');if(DESKTOP_MODE)document.body.classList.add('desktop-mode');
 function checkRotate(){if(game.classList.contains('on'))$('gta-rotate').classList.toggle('on',!DESKTOP_MODE&&window.innerHeight>window.innerWidth);}
-window.addEventListener('resize',checkRotate);
+function fitStage(){const st=$('gta-stage');if(!st)return;const k=Math.min(window.innerWidth/1920,window.innerHeight/1080);st.style.transform='translate(-50%,-50%) scale('+k+')';}
+window.addEventListener('resize',()=>{checkRotate();fitStage();});
 function chips(items){return '<div class="gta-chips">'+items.map(i=>'<span data-chip="'+i[0]+'" class="'+(i[3]?'off':'')+'"><span class="gta-key">'+i[2]+'</span>'+i[1]+'</span>').join('')+'</div>';}
 function bindChips(root,fn){root.querySelectorAll('[data-chip]').forEach(c=>c.addEventListener('click',()=>fn(c.dataset.chip)));}
 const loadMsgs=[[0,'Compiled world shaders (.fxc)'],[14,'Streaming texture mip levels (.dds)'],[28,'Baking light probes (.bin)'],[42,'Decoding audio banks (.awc)'],[56,'Optimizing draw calls (.gfx)'],[68,'Caching minimap tiles (.dds)'],[80,'Warming particle systems (.fx)'],[90,'Linking animation graphs (.anim)'],[96,'Finalizing shader permutations (.fxc)']];
@@ -4463,17 +4467,17 @@ function renderLoading(){
   +'<div class="gta-ready">READY TO START</div>'
   +'<button class="gta-start-pill" id="gta-start">START <span class="gta-key">Enter</span></button>'
   +'<div class="gta-progress"><i id="gta-fill"></i></div>';
-  $('gta-start').addEventListener('click',()=>{if(pct>=37)renderTitle();});
+  $('gta-start').addEventListener('click',()=>{if(pct>=36)renderTitle();});
 }
 function startLoading(){
   if(started)return;started=true;
   const tick=()=>{
-    pct=Math.min(100,pct+Math.ceil(Math.random()*6));
+    pct=Math.min(100,pct+Math.ceil(Math.random()*5));
     const p=$('gta-pct'),f=$('gta-fill'),m=$('gta-status'),b=$('gta-start');
     if(p)p.textContent=pct;if(f)f.style.width=pct+'%';
     if(m)m.textContent=[...loadMsgs].reverse().find(x=>pct>=x[0])[1];
-    if(b&&pct>=37)b.classList.add('on');
-    if(pct<100)later(tick,320+Math.random()*520);else later(renderTitle,900);
+    if(b&&pct>=36)b.classList.add('on');
+    if(pct<100)later(tick,2400+Math.random()*2600);else later(renderTitle,900);
   };
   later(tick,350);
 }
@@ -4494,15 +4498,15 @@ function renderIntro(){
   later(()=>renderWizard(0),5200);
 }
 const wizSteps=[
- {h:'Navigation Experience',opts:['Classic Minimap','Compass','Off'],desc:'A rotating minimap in the bottom-left corner, showing your surroundings and a route line.',preview:'◎'},
- {h:'UI Text Size',opts:['Standard','Small','Large'],desc:'Adjust the size of interface text for menus, prompts and notifications.'},
- {h:'Display Mode',opts:['Graphic Mode','Performance Mode'],desc:'Prioritises visual fidelity with richer lighting, reflections and draw distance.'}
+ {h:'Navigation Experience',opts:['Minimap (Dynamic)','Minimap & Compass (Dynamic)','Minimap Always On'],desc:'A rotating minimap in the bottom-left corner, showing your surroundings and a route line.',preview:'◎'},
+ {h:'UI Text Size',opts:['Small (Default)','Medium','Large','Largest'],desc:'Adjust the size of interface text for menus, prompts and notifications.'},
+ {h:'Subtitles',opts:['Off','Small (Default)','Medium','Large'],desc:'Choose subtitle size, or turn subtitles off.'}
 ];
 function renderWizard(step){
   const el=$('gta-wizard');
   if(step===3){
     el.innerHTML='<div class="gta-bright-bg"></div><div class="gta-bright-star">★</div>'
-    +'<div class="gta-bright-panel"><h3>Brightness</h3><div class="gta-bright-row"><span>Brightness</span><span style="float:right">5</span><div class="gta-bright-track"><i></i></div></div><p style="font-size:2.2vh;line-height:1.45">Adjust until the star is barely visible against the background.</p></div>'
+    +'<div class="gta-bright-panel"><h3>Brightness</h3><div class="gta-bright-row"><span>Brightness</span><span style="float:right">15 / 30</span><div class="gta-bright-track"><i></i></div></div><p style="font-size:2.2vh;line-height:1.45">Adjust until the star is barely visible against the background.</p></div>'
     +chips([['continue','Continue','Enter'],['back','Back','Esc']]);
     show('wizard');bindChips(el,c=>c==='continue'?renderWizard(4):renderWizard(2));return;
   }
@@ -4622,7 +4626,7 @@ window.launchGTAGame=function(){
   clearTimers();pct=0;started=false;wizIdx=[0,0,0];
   game.classList.add('on');
   if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
-  renderLoading();show('loading');startLoading();checkRotate();
+  renderLoading();show('loading');startLoading();checkRotate();fitStage();
 };
 $('gta-exit').addEventListener('click',()=>{
   clearTimers();game.classList.remove('on');$('gta-reveal').innerHTML='';
@@ -4630,7 +4634,7 @@ $('gta-exit').addEventListener('click',()=>{
 });
 document.addEventListener('keydown',e=>{
   if(!game.classList.contains('on')||e.key!=='Enter')return;
-  if(stage==='loading'){if(pct>=37)renderTitle();}
+  if(stage==='loading'){if(pct>=36)renderTitle();}
   else if(stage==='title')renderIntro();
   else if(stage==='terms'){
     document.querySelectorAll('#gta-terms [data-term]').forEach(r=>{if(!r.classList.contains('sel'))r.click();});
