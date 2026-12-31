@@ -4409,7 +4409,7 @@ if(currentWP!==0) applyWallpaper(currentWP);
 .gta-rotate.on{display:flex}
 .gta-phone{font-size:20vh;animation:gtaTilt 1.6s ease-in-out infinite alternate}
 @keyframes gtaTilt{from{transform:rotate(-24deg)}to{transform:rotate(38deg)}}
-.gta-rotate h2{font-size:7vh;font-weight:900;margin:0;text-align:center;-webkit-text-stroke:2px #000;text-shadow:4px 4px 0 #000}
+.gta-rotate h2{font-size:9vh;z-index:2;font-weight:900;margin:0;text-align:center;-webkit-text-stroke:2px #000;text-shadow:4px 4px 0 #000}
 .gta-stars{display:flex;gap:3vw;justify-content:center;padding-top:44vh;font-size:8vh}
 .gta-neon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:52vh;font-weight:900;color:transparent;-webkit-text-stroke:3px #ff8fab;text-shadow:0 0 34px rgba(255,84,150,.85);animation:gtaPush 3.4s ease forwards;z-index:2}
 @keyframes gtaPush{from{transform:scale(.82);opacity:.35}to{transform:scale(1.08);opacity:1}}
@@ -4422,7 +4422,11 @@ if(currentWP!==0) applyWallpaper(currentWP);
 </style>
 <div id="gta-game" aria-label="GTA VI prank game">
 <button class="gta-exit" id="gta-exit" aria-label="Exit">✕</button>
-<div class="gta-scene gta-rotate" id="gta-rotate"><div class="gta-phone">📱</div><h2>ROTATE TO<br>LANDSCAPE</h2></div>
+<div class="gta-scene gta-rotate" id="gta-rotate">
+<svg width="34vmin" height="34vmin" viewBox="0 0 200 200"><g transform="rotate(-18 100 100)"><rect x="72" y="28" width="56" height="112" rx="10" fill="#111" stroke="#fff" stroke-width="4"/><rect x="80" y="42" width="40" height="84" fill="#2b0654"/><circle cx="100" cy="132" r="4" fill="#fff"/></g><path d="M42 150 A78 78 0 0 1 150 52" fill="none" stroke="#ff5e8a" stroke-width="7" stroke-linecap="round"/><path d="M150 34 L154 58 L130 52 Z" fill="#ff5e8a"/><text x="146" y="150" font-size="34" fill="#fff">★</text></svg>
+<h2>ROTATE TO<br>LANDSCAPE</h2>
+<svg style="position:absolute;left:0;right:0;bottom:0;width:100%;height:26%" viewBox="0 0 800 220" preserveAspectRatio="none"><path d="M60 220 Q74 110 52 58 M52 58 Q12 28 -24 48 M52 58 Q34 14 -4 8 M52 58 Q78 14 122 18 M52 58 Q104 38 142 62 M740 220 Q726 108 750 56 M750 56 Q710 24 670 44 M750 56 Q734 12 696 6 M750 56 Q778 14 822 20 M750 56 Q800 38 838 64" stroke="rgba(8,0,36,.94)" stroke-width="14" fill="none" stroke-linecap="round"/></svg>
+</div>
 <div class="gta-scene" id="gta-loading"></div>
 <div class="gta-scene" id="gta-title"></div>
 <div class="gta-scene" id="gta-intro"></div>
