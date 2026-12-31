@@ -4327,7 +4327,7 @@ body.desktop-mode #taskbar{display:flex !important}
 #gta-stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;background:#29273c;overflow:hidden}
 .gta-scene{position:absolute;inset:0;display:none}
 .gta-scene.on{display:block}
-.gta-art{position:absolute;inset:0;background:linear-gradient(160deg,#ffd9a0,#ff7e9d 30%,#7b2ff7 65%,#120338)}
+.gta-art{position:absolute;inset:0;background:url('cover.jpg') center/cover no-repeat,linear-gradient(160deg,#ffd9a0,#ff7e9d 30%,#7b2ff7 65%,#120338);transition:background-image 1.2s}
 .gta-art::before{content:'';position:absolute;inset:0;background:
  linear-gradient(90deg,transparent 24.8%,rgba(20,0,50,.85) 25%,transparent 25.4%,transparent 49.8%,rgba(20,0,50,.85) 50%,transparent 50.4%,transparent 74.8%,rgba(20,0,50,.85) 75%,transparent 75.4%),
  linear-gradient(0deg,transparent 49.6%,rgba(20,0,50,.85) 50%,transparent 50.6%),
@@ -4480,6 +4480,7 @@ function startLoading(){
     if(pct<100)later(tick,2400+Math.random()*2600);else later(renderTitle,900);
   };
   later(tick,350);
+  let ai=1;const slide=setInterval(()=>{const a=document.querySelector('#gta-loading .gta-art');if(!a||stage!=='loading'){clearInterval(slide);return;}ai=ai%8+1;a.style.backgroundImage="url('art"+ai+".webp')";},4000);timers.push(slide);
 }
 function renderTitle(){
   $('gta-title').innerHTML='<div class="gta-art"></div><div class="gta-darkveil"></div>'+palm
@@ -4606,8 +4607,11 @@ function renderTerms(){
   draw();
 }
 function renderOpening(){
-  $('gta-opening').innerHTML='<div class="gta-art"></div><div class="gta-darkveil"></div>'+palm+'<div class="gta-neon">VI</div>';
-  show('opening');later(renderReveal,3800);
+  $('gta-opening').innerHTML='<video id="gta-opening-vid" src="opening.mp4" autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>';
+  show('opening');
+  const ov=$('gta-opening-vid');
+  if(ov){ov.play().catch(()=>{});ov.addEventListener('ended',()=>{if(stage==='opening')renderReveal();});}
+  later(()=>{if(stage==='opening')renderReveal();},34000);
 }
 function renderReveal(){
   const count=(7744346+Math.floor(Math.random()*900)).toLocaleString('en-US');
