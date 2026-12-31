@@ -1426,9 +1426,7 @@ function renderMobileScreen(){
   const gtaBtn=document.getElementById('m-gta-play');
   if(gtaBtn) gtaBtn.addEventListener('click',()=>{
     const ov=document.getElementById('gta-mobile-overlay');
-    document.getElementById('gta-mobile-body').innerHTML=buildGTAContent();
-    ov.classList.add('on');
-    initGTA('gta-mobile-body');
+    launchGTAGame();
   });
   const gtaClose=document.getElementById('gta-mobile-close');
   if(gtaClose && !gtaClose.dataset.bound){
@@ -1633,6 +1631,7 @@ function createWindow({id,title,icon,w,h,content}){
 }
 
 function openApp(id, skipLoading){
+  if(id==='gtavi'){ launchGTAGame(); return; }
   /* IE special */
   if(id==='ie'){
     const winId='ie';
@@ -4317,5 +4316,312 @@ buildDesktop();
 buildStartMenu();
 if(currentWP!==0) applyWallpaper(currentWP);
 </script>
+<style>
+#gta-game{position:fixed;inset:0;z-index:9000;background:#0b0221;color:#fff;font-family:'Arial Narrow',Arial,sans-serif;display:none;overflow:hidden}
+#gta-game.on{display:block}
+#gta-game *{box-sizing:border-box}
+.gta-scene{position:absolute;inset:0;display:none}
+.gta-scene.on{display:block}
+.gta-collage{position:absolute;inset:0;display:grid;grid-template-columns:1.1fr 1fr 1fr 1.1fr;grid-template-rows:1fr 1fr;gap:3px;background:#000}
+.gta-panel{position:relative;overflow:hidden}
+.gta-panel::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.gta-p1{background:linear-gradient(160deg,#ffd9a0,#ff7e9d 45%,#7b2ff7)}
+.gta-p2{background:linear-gradient(200deg,#ffe29f,#ff5e8a 50%,#3a0ca3)}
+.gta-p3{background:linear-gradient(180deg,#90e0ef,#4361ee 55%,#7209b7)}
+.gta-p4{background:linear-gradient(150deg,#f9c74f,#f3722c 55%,#9d0208)}
+.gta-p5{background:linear-gradient(210deg,#caf0f8,#00b4d8 50%,#03045e)}
+.gta-p6{background:linear-gradient(170deg,#ffcf87,#ef476f 55%,#5a189a)}
+.gta-p7{background:linear-gradient(190deg,#ffd60a,#fb8500 50%,#370617)}
+.gta-p8{background:linear-gradient(160deg,#a7f3d0,#06d6a0 45%,#073b4c)}
+.gta-sun{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff7cc,#ffd60a 60%,transparent 72%);top:12%;left:33%}
+.gta-palms{position:absolute;left:0;right:0;bottom:-4px;height:46%;width:100%}
+.gta-city{position:absolute;left:0;right:0;bottom:0;height:38%;display:flex;align-items:flex-end;gap:2px;padding:0 4px}
+.gta-city i{flex:1;background:rgba(10,0,40,.88);display:block}
+.gta-car{position:absolute;bottom:14%;left:12%;width:76%;height:22%;background:linear-gradient(180deg,#ff5964,#c1121f);border-radius:48% 52% 12px 12px/90% 90% 12px 12px;box-shadow:0 10px 18px rgba(0,0,0,.5)}
+.gta-car::before{content:'';position:absolute;left:22%;top:-42%;width:52%;height:60%;background:linear-gradient(180deg,#caf0f8,#4361ee);border-radius:50% 50% 0 0}
+.gta-car::after{content:'';position:absolute;left:8%;right:8%;bottom:-16%;height:34%;background:radial-gradient(circle at 14% 50%,#111 0 11%,transparent 12%),radial-gradient(circle at 86% 50%,#111 0 11%,transparent 12%)}
+.gta-flam{position:absolute;bottom:8%;left:38%;font-size:11vmin;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.gta-load-ui{position:absolute;left:4%;bottom:6%;z-index:3;text-shadow:0 2px 8px #000}
+.gta-load-msg{font-weight:800;letter-spacing:.14em;font-size:clamp(12px,2vmin,18px)}
+.gta-load-pct{font-size:clamp(44px,9vmin,92px);font-weight:900;line-height:1}
+.gta-load-bar{width:min(420px,52vw);height:4px;background:rgba(255,255,255,.35);margin-top:10px}
+.gta-load-fill{height:100%;width:0;background:#fff;transition:width .25s}
+.gta-prompt{position:absolute;right:4%;bottom:6%;z-index:3;display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.12em;cursor:pointer;text-shadow:0 2px 8px #000}
+.gta-key{background:#fff;color:#000;border-radius:4px;padding:3px 9px;font-size:13px;letter-spacing:0}
+.gta-dark{position:absolute;inset:0;background:rgba(24,0,54,.72);backdrop-filter:blur(3px)}
+.gta-logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2}
+.gta-vi{font-size:min(62vmin,560px);font-weight:900;line-height:.85;letter-spacing:-.04em;background:linear-gradient(180deg,#ffe29f,#ff7e9d 35%,#e8547a 55%,#4361ee 85%,#7209b7);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 24px rgba(0,0,0,.65))}
+.gta-words{position:absolute;left:50%;top:50%;transform:translate(-118%,-50%);text-align:left;font-size:clamp(26px,6.4vmin,58px);font-weight:900;line-height:.92;text-transform:lowercase;color:#fff;-webkit-text-stroke:2px #000;text-shadow:3px 3px 0 #000}
+.gta-play{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);z-index:3;background:rgba(0,0,0,.72);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:14px 34px;font:800 clamp(16px,2.6vmin,22px) 'Arial Narrow',Arial;letter-spacing:.18em;cursor:pointer;display:flex;gap:14px;align-items:center}
+.gta-play:hover{background:#fff;color:#000}
+.gta-corner{position:absolute;bottom:3.5%;z-index:3;font-size:clamp(10px,1.6vmin,14px);font-weight:700;letter-spacing:.08em;text-shadow:0 2px 6px #000;max-width:42%}
+.gta-corner.l{left:3%}.gta-corner.r{right:3%;text-align:right}
+.gta-menu-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 20%,rgba(232,84,122,.5),transparent 55%),radial-gradient(ellipse at 15% 90%,rgba(67,97,238,.45),transparent 55%),linear-gradient(160deg,#160338,#2b0654 55%,#0b0221)}
+.gta-watermark{position:absolute;right:-4%;top:50%;transform:translateY(-50%);font-size:78vmin;font-weight:900;color:rgba(255,255,255,.05);line-height:1;pointer-events:none}
+.gta-menu{position:relative;z-index:2;padding:6vh 7vw;max-width:980px}
+.gta-h{font-size:clamp(30px,6vmin,58px);font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:0 0 3.5vh}
+.gta-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 16px;font-size:clamp(16px,2.7vmin,24px);font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;color:#e8e4f5}
+.gta-row.sel{background:#fff;color:#000}
+.gta-row .val{color:#9d94c7;font-weight:600;text-transform:none;letter-spacing:0}
+.gta-row.sel .val{color:#333}
+.gta-desc{margin-top:2vh;color:#b9b2d9;font-size:clamp(14px,2.2vmin,19px);max-width:640px;line-height:1.45}
+.gta-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:3vh}
+.gta-tab{padding:8px 18px;border-radius:999px;font-weight:800;letter-spacing:.1em;cursor:pointer;color:#cfc8ee;font-size:clamp(13px,2vmin,18px)}
+.gta-tab.sel{background:#fff;color:#000}
+.gta-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:4vw}
+.gta-side{color:#cfc8ee;font-size:clamp(14px,2.2vmin,19px);line-height:1.55;border-left:1px solid rgba(255,255,255,.18);padding-left:2vw}
+.gta-chips{position:absolute;right:4%;bottom:5%;z-index:3;display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;font-weight:700;letter-spacing:.06em}
+.gta-chips span{display:flex;gap:8px;align-items:center;cursor:pointer}
+.gta-chips .off{opacity:.35;pointer-events:none}
+.gta-check{width:22px;height:22px;border:2px solid #fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+.gta-rotate{background:linear-gradient(180deg,#7b2ff7,#3a0ca3 70%,#240046);display:none;align-items:center;justify-content:center;flex-direction:column;gap:4vh;z-index:5}
+.gta-rotate.on{display:flex}
+.gta-phone{font-size:22vmin;transform:rotate(-24deg);animation:gtaTilt 1.6s ease-in-out infinite alternate;filter:drop-shadow(0 12px 20px rgba(0,0,0,.5))}
+@keyframes gtaTilt{from{transform:rotate(-24deg)}to{transform:rotate(38deg)}}
+.gta-rotate h2{font-size:clamp(30px,8vmin,72px);font-weight:900;letter-spacing:.04em;margin:0;text-align:center;-webkit-text-stroke:2px #000;text-shadow:4px 4px 0 #000}
+.gta-stars{display:flex;gap:3vw;justify-content:center;padding-top:42vh;font-size:7vmin}
+.gta-intro-scene{position:absolute;inset:0;background:linear-gradient(180deg,#2b0654,#e8547a 58%,#ffb347);opacity:0;transition:opacity 1.2s}
+.gta-intro-scene.on{opacity:1}
+.gta-neon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:56vmin;font-weight:900;color:transparent;-webkit-text-stroke:3px #ff8fab;text-shadow:0 0 34px rgba(255,84,150,.85),0 0 90px rgba(123,47,247,.8);animation:gtaPush 3.4s ease forwards}
+@keyframes gtaPush{from{transform:scale(.82);opacity:.35}to{transform:scale(1.08);opacity:1}}
+.gta-video-wrap{position:absolute;inset:0;background:#000}
+.gta-video-wrap iframe{width:100%;height:100%;border:0}
+.gta-count{position:absolute;left:4%;bottom:6%;z-index:3;font-weight:900;letter-spacing:.14em;text-shadow:0 2px 8px #000;pointer-events:none}
+.gta-count b{display:block;font-size:clamp(28px,5vmin,48px);letter-spacing:.02em}
+.gta-exit{position:absolute;top:14px;right:14px;z-index:6;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer}
+@media (max-width:820px){.gta-cols{grid-template-columns:1fr}.gta-side{display:none}.gta-menu{padding:5vh 6vw}}
+</style>
+<div id="gta-game" aria-label="GTA VI prank game">
+<button class="gta-exit" id="gta-exit" aria-label="Exit">✕</button>
+<div class="gta-scene gta-rotate" id="gta-rotate">
+  <div class="gta-phone">📱</div>
+  <h2>ROTATE TO<br>LANDSCAPE</h2>
+</div>
+<div class="gta-scene" id="gta-loading"></div>
+<div class="gta-scene" id="gta-title"></div>
+<div class="gta-scene" id="gta-intro"></div>
+<div class="gta-scene" id="gta-wizard"></div>
+<div class="gta-scene" id="gta-settings"></div>
+<div class="gta-scene" id="gta-legal"></div>
+<div class="gta-scene" id="gta-terms"></div>
+<div class="gta-scene" id="gta-opening"></div>
+<div class="gta-scene" id="gta-reveal"></div>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const game=$('gta-game');
+let timers=[],stage='loading',loadPct=2,loadStarted=false,legalSeen={},legalCount=5,terms={a:false,b:false};
+const palmSVG='<svg class="gta-palms" viewBox="0 0 400 160" preserveAspectRatio="none"><path d="M30 160 Q38 80 26 42 M26 42 Q2 20 -18 34 M26 42 Q14 12 -8 8 M26 42 Q40 10 66 12 M26 42 Q56 24 78 40 M370 160 Q362 78 376 40 M376 40 Q352 16 330 30 M376 40 Q366 10 342 6 M376 40 Q392 12 418 16 M376 40 Q404 26 424 42" stroke="rgba(8,0,32,.92)" stroke-width="9" fill="none" stroke-linecap="round"/></svg>';
+function city(){let h='';[38,62,45,78,55,88,48,70,40,64,52,80].forEach(v=>h+='<i style="height:'+v+'%"></i>');return '<div class="gta-city">'+h+'</div>';}
+function collage(){
+  return '<div class="gta-collage">'
+  +'<div class="gta-panel gta-p1"><div class="gta-sun"></div>'+palmSVG+'</div>'
+  +'<div class="gta-panel gta-p2"><div class="gta-flam">🦩</div>'+palmSVG+'</div>'
+  +'<div class="gta-panel gta-p3">'+city()+'</div>'
+  +'<div class="gta-panel gta-p4"><div class="gta-sun"></div>'+city()+'</div>'
+  +'<div class="gta-panel gta-p5"><div class="gta-car"></div></div>'
+  +'<div class="gta-panel gta-p6">'+palmSVG+city()+'</div>'
+  +'<div class="gta-panel gta-p7"><div class="gta-car" style="filter:hue-rotate(210deg)"></div></div>'
+  +'<div class="gta-panel gta-p8"><div class="gta-sun"></div>'+palmSVG+'</div></div>';
+}
+function show(id){
+  stage=id;
+  document.querySelectorAll('#gta-game .gta-scene').forEach(s=>s.classList.remove('on'));
+  const el=$('gta-'+id); if(el) el.classList.add('on');
+  checkRotate();
+}
+function later(fn,ms){timers.push(setTimeout(fn,ms));}
+function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+function checkRotate(){
+  if(!game.classList.contains('on'))return;
+  const portrait=window.innerHeight>window.innerWidth;
+  $('gta-rotate').classList.toggle('on',portrait);
+}
+window.addEventListener('resize',checkRotate);
+function chips(items){
+  return '<div class="gta-chips">'+items.map(i=>'<span data-chip="'+i[0]+'" class="'+(i[3]?'off':'')+'">'+i[1]+' <span class="gta-key">'+i[2]+'</span></span>').join('')+'</div>';
+}
+function bindChips(root,fn){root.querySelectorAll('[data-chip]').forEach(c=>c.addEventListener('click',()=>fn(c.dataset.chip)));}
+const loadMsgs=[[2,'READY TO START'],[6,'LOADING THE HYPE...'],[26,'WARMING UP THE SUNSETS...'],[51,'PAINTING THE PALM TREES...'],[71,'POLISHING THE NEON...'],[91,'ALMOST THERE, VICE CITY...'],[100,'WELCOME TO VICE CITY']];
+function renderLoading(){
+  const el=$('gta-loading');
+  el.innerHTML=collage()+'<div class="gta-load-ui"><div class="gta-load-msg" id="gta-load-msg">READY TO START</div><div class="gta-load-pct"><span id="gta-load-pct">2</span>%</div><div class="gta-load-bar"><div class="gta-load-fill" id="gta-load-fill"></div></div></div>'
+  +'<div class="gta-prompt" id="gta-start">START <span class="gta-key">Enter</span></div>';
+  $('gta-start').addEventListener('click',startLoading);
+}
+function startLoading(){
+  if(loadStarted){if(loadPct>=100)renderTitle();return;}
+  loadStarted=true;
+  const tick=()=>{
+    loadPct=Math.min(100,loadPct+Math.ceil(Math.random()*7));
+    const msg=[...loadMsgs].reverse().find(m=>loadPct>=m[0])[1];
+    const p=$('gta-load-pct'),f=$('gta-load-fill'),m=$('gta-load-msg');
+    if(p)p.textContent=loadPct; if(f)f.style.width=loadPct+'%'; if(m)m.textContent=msg;
+    if(loadPct<100)later(tick,260+Math.random()*420);
+    else later(renderTitle,700);
+  };
+  later(tick,300);
+}
+function renderTitle(){
+  const el=$('gta-title');
+  el.innerHTML=collage()+'<div class="gta-dark"></div>'
+  +'<div class="gta-logo"><div style="position:relative"><div class="gta-vi">VI</div><div class="gta-words">grand<br>theft<br>auto</div></div></div>'
+  +'<button class="gta-play" id="gta-play">PLAY GTGTA <span class="gta-key">Enter</span></button>'
+  +'<div class="gta-corner l">REVERSE-ENGINEERED BROWSER PORT</div>'
+  +'<div class="gta-corner r">Unaffiliated fan-made parody. Not affiliated with Rockstar Games or Take-Two Interactive.</div>';
+  show('title');
+  $('gta-play').addEventListener('click',renderIntro);
+}
+function renderIntro(){
+  const el=$('gta-intro');
+  el.innerHTML='<div style="position:absolute;inset:0;background:#05001a"></div>'
+  +'<div class="gta-stars"><span style="color:#ffd60a">★</span><span style="color:#ffb703">★</span><span style="color:#fb8500">★</span><span style="color:#ff5e8a">★</span><span style="color:#e8547a">★</span><span style="color:#c77dff">★</span></div>'
+  +'<div class="gta-intro-scene" id="gta-intro-scene"><div class="gta-sun" style="width:26%;left:37%;top:16%"></div>'+palmSVG+city()+'</div>';
+  show('intro');
+  later(()=>{const s=$('gta-intro-scene');if(s)s.classList.add('on');},1600);
+  later(()=>renderWizard(0),4200);
+}
+const wizardSteps=[
+ {h:'Navigation Experience',opts:['Classic Minimap','Compass','Off'],desc:'Rotating radar with route line, a compass strip, or no navigation HUD at all.'},
+ {h:'Display Mode',opts:['Graphic Mode','Performance Mode'],desc:'Graphic Mode favours resolution and effects. Performance Mode favours frame rate.'},
+ {h:'Captions',opts:['Subtitles: On','Caption Size: Normal','Caption Background: Off','Speaker Name: On'],desc:'Choose how dialogue and captions appear during cutscenes.'},
+ {h:'Brightness',opts:['Brightness: 5 / 10','Default Brightness','Reset to Default'],desc:'Adjust until the logo is barely visible against the background.'}
+];
+let wizSel=0;
+function renderWizard(step){
+  const el=$('gta-wizard'); wizSel=0;
+  if(step>=wizardSteps.length){
+    el.innerHTML='<div class="gta-menu-bg"></div><div class="gta-watermark">VI</div><div class="gta-menu"><h2 class="gta-h">Finish Setup?</h2>'
+    +'<div class="gta-row sel" data-wiz="continue">Continue</div><div class="gta-row" data-wiz="settings">Settings</div>'
+    +'<p class="gta-desc">You can change these settings at any time in the pause menu.</p></div>'
+    +chips([['continue','Continue','Enter'],['back','Back','Esc']]);
+    show('wizard');
+    el.querySelectorAll('[data-wiz]').forEach(r=>r.addEventListener('click',()=>r.dataset.wiz==='settings'?renderSettings('GAMEPLAY'):renderLegal()));
+    bindChips(el,c=>c==='continue'?renderLegal():renderWizard(wizardSteps.length-1));
+    return;
+  }
+  const s=wizardSteps[step];
+  el.innerHTML='<div class="gta-menu-bg"></div><div class="gta-watermark">VI</div><div class="gta-menu"><h2 class="gta-h">'+s.h+'</h2>'
+  +s.opts.map((o,i)=>'<div class="gta-row'+(i===0?' sel':'')+'" data-opt="'+i+'"><span>'+o+'</span><span>&lt; &gt;</span></div>').join('')
+  +'<p class="gta-desc">'+s.desc+'</p></div>'
+  +chips([['continue','Continue','Enter']].concat(step>0?[['back','Back','Esc']]:[]));
+  show('wizard');
+  el.querySelectorAll('[data-opt]').forEach(r=>r.addEventListener('click',()=>{
+    el.querySelectorAll('[data-opt]').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');wizSel=+r.dataset.opt;
+  }));
+  bindChips(el,c=>c==='continue'?renderWizard(step+1):renderWizard(step-1));
+}
+const settingsData={
+ 'CONTROLLER':[['Control Scheme','Standard'],['Invert Look','Off'],['Vibration','On'],['Trigger Effect','On'],['Sprint','Hold'],['Vehicle Camera Height','Medium']],
+ 'GAMEPLAY':[['Difficulty','Normal'],['Aim Assist','Standard'],['Camera Shake','On'],['Subtitles','On'],['Language','English (UK)'],['Auto Save','On']],
+ 'DISPLAY':[['Display Mode','Performance Mode'],['Resolution','Native'],['HDR','On'],['Brightness','5'],['Motion Blur','On'],['Film Grain','On']],
+ 'UI':[['HUD','On'],['Minimap','Classic'],['Minimap Size','Normal'],['Wanted Level','On'],['Weapon Wheel','On'],['Tutorial Messages','On']],
+ 'CAMERA':[['Field of View','75'],['Camera Height','Medium'],['Camera Distance','Medium'],['First Person','Off'],['Auto Center Camera','On'],['Photo Mode Grid','Off']],
+ 'AUDIO':[['Master Volume','100'],['Music Volume','90'],['SFX Volume','100'],['Dialogue Volume','100'],['Radio Station','Vice FM'],['Audio Output','Stereo']]
+};
+function renderSettings(tab){
+  const el=$('gta-settings');
+  el.innerHTML='<div class="gta-menu-bg"></div><div class="gta-watermark">VI</div><div class="gta-menu"><h2 class="gta-h">Settings</h2>'
+  +'<div class="gta-tabs">'+Object.keys(settingsData).map(t=>'<span class="gta-tab'+(t===tab?' sel':'')+'" data-tab="'+t+'">'+t+'</span>').join('')+'</div>'
+  +'<div class="gta-cols"><div>'+settingsData[tab].map((r,i)=>'<div class="gta-row'+(i===0?' sel':'')+'" data-set="'+i+'"><span>'+r[0]+'</span><span class="val">&lt; '+r[1]+' &gt;</span></div>').join('')+'</div>'
+  +'<div class="gta-side" id="gta-set-desc">Adjust '+settingsData[tab][0][0].toLowerCase()+' for your play style. Changes apply immediately.</div></div></div>'
+  +chips([['select','Select','Enter'],['back','Back','Esc'],['prev','Previous Tab','Q'],['next','Next Tab','E']]);
+  show('settings');
+  el.querySelectorAll('[data-tab]').forEach(t=>t.addEventListener('click',()=>renderSettings(t.dataset.tab)));
+  el.querySelectorAll('[data-set]').forEach(r=>r.addEventListener('click',()=>{
+    el.querySelectorAll('[data-set]').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');
+    $('gta-set-desc').textContent='Adjust '+settingsData[tab][+r.dataset.set][0].toLowerCase()+' for your play style. Changes apply immediately.';
+  }));
+  bindChips(el,c=>{
+    const tabs=Object.keys(settingsData),i=tabs.indexOf(tab);
+    if(c==='back'||c==='select')renderWizard(wizardSteps.length);
+    else if(c==='prev')renderSettings(tabs[(i+tabs.length-1)%tabs.length]);
+    else if(c==='next')renderSettings(tabs[(i+1)%tabs.length]);
+  });
+}
+function renderLegal(){
+  legalSeen={};legalCount=5;
+  const el=$('gta-legal');
+  const draw=sel=>{
+    const both=legalSeen.copy&&legalSeen.photo;
+    el.innerHTML='<div class="gta-menu-bg"></div><div class="gta-watermark">VI</div><div class="gta-menu"><h2 class="gta-h">Legal Notices</h2>'
+    +'<div class="gta-cols"><div>'
+    +'<div class="gta-row'+(sel==='copy'?' sel':'')+'" data-legal="copy">Copyright and Trademark Notices</div>'
+    +'<div class="gta-row'+(sel==='photo'?' sel':'')+'" data-legal="photo">Photosensitivity Warning</div></div>'
+    +'<div class="gta-side">'+(sel==='photo'
+      ?'A small percentage of people may experience seizures when exposed to flashing lights or patterns. Stop playing and consult a doctor if you feel dizzy, disoriented, or unwell.'
+      :'This is an unaffiliated fan-made parody made for fun. It is not affiliated with, endorsed by, or connected to Rockstar Games or Take-Two Interactive. All trademarks belong to their owners.')
+    +'</div></div></div>'
+    +chips([['next','Next'+(legalCount>0?' ('+legalCount+')':''),'Enter',!(both&&legalCount<=0)]]);
+    show('legal');
+    el.querySelectorAll('[data-legal]').forEach(r=>r.addEventListener('click',()=>{legalSeen[r.dataset.legal]=true;draw(r.dataset.legal);}));
+    bindChips(el,()=>renderTerms());
+  };
+  legalSeen.copy=true;draw('copy');
+  const cd=setInterval(()=>{
+    legalCount--;
+    if(legalCount<0||stage!=='legal'){clearInterval(cd);return;}
+    const cur=el.querySelector('[data-legal].sel');
+    draw(cur?cur.dataset.legal:'copy');
+  },1000);
+  timers.push(cd);
+}
+function renderTerms(){
+  terms={a:false,b:false};
+  const el=$('gta-terms');
+  const draw=()=>{
+    const ok=terms.a&&terms.b;
+    el.innerHTML='<div class="gta-menu-bg"></div><div class="gta-watermark">VI</div><div class="gta-menu"><h2 class="gta-h">Terms &amp; Policies</h2>'
+    +'<div class="gta-row'+(terms.a?' sel':'')+'" data-term="a"><span style="display:flex;gap:14px;align-items:center"><span class="gta-check">'+(terms.a?'✓':'')+'</span>I have read and accept the Terms of Use</span><span class="val">View</span></div>'
+    +'<div class="gta-row'+(terms.b?' sel':'')+'" data-term="b"><span style="display:flex;gap:14px;align-items:center"><span class="gta-check">'+(terms.b?'✓':'')+'</span>I have read and accept the Privacy Policy</span><span class="val">View</span></div>'
+    +'</div>'+chips([['confirm','Confirm','Enter',!ok]]);
+    show('terms');
+    el.querySelectorAll('[data-term]').forEach(r=>r.addEventListener('click',()=>{terms[r.dataset.term]=!terms[r.dataset.term];draw();}));
+    bindChips(el,()=>renderOpening());
+  };
+  draw();
+}
+function renderOpening(){
+  const el=$('gta-opening');
+  el.innerHTML='<div style="position:absolute;inset:0;background:linear-gradient(180deg,#160338,#5a189a 55%,#e8547a)"></div>'+palmSVG+city()+'<div class="gta-neon">VI</div>';
+  show('opening');
+  later(renderReveal,3600);
+}
+function renderReveal(){
+  const el=$('gta-reveal');
+  const count=(7743345+Math.floor(Math.random()*900)).toLocaleString('en-US');
+  el.innerHTML='<div class="gta-video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/y7oSpdGXyAo?start=236&end=303&autoplay=1&controls=0&rel=0&modestbranding=1&playsinline=1" title="RDB - BRAN STARK" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>'
+  +'<div class="gta-count">😂 وقعت في المقلب!<b>'+count+'</b></div>'
+  +chips([['pass','PASS IT ON','Y'],['share','SHARE','X']]);
+  show('reveal');
+  bindChips(el,()=>{
+    const url='https://zoubidou31.github.io/midou-portfolio/';
+    if(navigator.share)navigator.share({title:'GTA VI',text:'العب GTA VI في المتصفح 🎮',url}).catch(()=>{});
+    else if(navigator.clipboard)navigator.clipboard.writeText(url);
+  });
+  later(()=>{if(stage==='reveal')renderTitle();},72000);
+}
+window.launchGTAGame=function(){
+  clearTimers();loadPct=2;loadStarted=false;
+  game.classList.add('on');
+  if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+  renderLoading();show('loading');checkRotate();
+};
+$('gta-exit').addEventListener('click',()=>{
+  clearTimers();game.classList.remove('on');
+  $('gta-reveal').innerHTML='';
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+});
+document.addEventListener('keydown',e=>{
+  if(!game.classList.contains('on'))return;
+  if(e.key==='Enter'){
+    if(stage==='loading')startLoading();
+    else if(stage==='title')renderIntro();
+  }
+});
+})();
+</script>
+
 </body>
 </html>
