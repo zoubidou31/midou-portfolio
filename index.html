@@ -4317,7 +4317,7 @@ buildStartMenu();
 if(currentWP!==0) applyWallpaper(currentWP);
 </script>
 <style>
-#gta-game{position:fixed;inset:0;z-index:99999;background:#0b0221;color:#fff;font-family:'Arial Narrow',Arial,sans-serif;display:none;overflow:hidden}
+#gta-game{position:fixed;inset:0;width:100dvw;height:100dvh;z-index:99999;background:#0b0221;color:#fff;font-family:'Arial Narrow',Arial,sans-serif;display:none;overflow:hidden}
 #gta-game.on{display:block}
 #gta-game *{box-sizing:border-box}
 .gta-scene{position:absolute;inset:0;display:none}
@@ -4358,9 +4358,9 @@ if(currentWP!==0) applyWallpaper(currentWP);
 .gta-corner.l{left:3%}.gta-corner.r{right:3%;text-align:right}
 .gta-menu-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 20%,rgba(232,84,122,.5),transparent 55%),radial-gradient(ellipse at 15% 90%,rgba(67,97,238,.45),transparent 55%),linear-gradient(160deg,#160338,#2b0654 55%,#0b0221)}
 .gta-watermark{position:absolute;right:-4%;top:50%;transform:translateY(-50%);font-size:78vmin;font-weight:900;color:rgba(255,255,255,.05);line-height:1;pointer-events:none}
-.gta-menu{position:relative;z-index:2;padding:6vh 7vw;max-width:980px}
-.gta-h{font-size:clamp(30px,6vmin,58px);font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:0 0 3.5vh}
-.gta-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 16px;font-size:clamp(16px,2.7vmin,24px);font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;color:#e8e4f5}
+.gta-menu{position:relative;z-index:2;padding:9vh 7vw;width:min(1180px,94vw);margin:0 auto}
+.gta-h{font-size:clamp(34px,7vmin,68px);font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:0 0 3.5vh}
+.gta-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 20px;font-size:clamp(18px,3.2vmin,30px);font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;color:#e8e4f5}
 .gta-row.sel{background:#fff;color:#000}
 .gta-row .val{color:#9d94c7;font-weight:600;text-transform:none;letter-spacing:0}
 .gta-row.sel .val{color:#333}
