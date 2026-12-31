@@ -4317,6 +4317,10 @@ buildStartMenu();
 if(currentWP!==0) applyWallpaper(currentWP);
 </script>
 <style>
+
+body.desktop-mode #mobile-screen{display:none !important}
+body.desktop-mode #loading-screen,body.desktop-mode #welcome-screen,body.desktop-mode #wallpaper,body.desktop-mode #desktop-icons,body.desktop-mode #windows-layer,body.desktop-mode #taskbar{display:block !important}
+body.desktop-mode #taskbar{display:flex !important}
 #gta-game{position:fixed;inset:0;width:100dvw;height:100dvh;z-index:99999;background:#0a0620;color:#fff;font-family:'Arial Narrow',Arial,sans-serif;display:none;overflow:hidden}
 #gta-game.on{display:block}
 #gta-game *{box-sizing:border-box}
@@ -4446,7 +4450,8 @@ const logo='<span class="gta-logo-mark"><span class="gta-vi-txt">VI</span><span 
 function show(id){stage=id;document.querySelectorAll('#gta-game .gta-scene').forEach(s=>s.classList.remove('on'));const el=$('gta-'+id);if(el)el.classList.add('on');checkRotate();}
 function later(fn,ms){timers.push(setTimeout(fn,ms));}
 function clearTimers(){timers.forEach(t=>{clearTimeout(t);clearInterval(t);});timers=[];}
-function checkRotate(){if(game.classList.contains('on'))$('gta-rotate').classList.toggle('on',window.innerHeight>window.innerWidth);}
+const DESKTOP_MODE=new URLSearchParams(location.search).has('desktop');if(DESKTOP_MODE)document.body.classList.add('desktop-mode');
+function checkRotate(){if(game.classList.contains('on'))$('gta-rotate').classList.toggle('on',!DESKTOP_MODE&&window.innerHeight>window.innerWidth);}
 window.addEventListener('resize',checkRotate);
 function chips(items){return '<div class="gta-chips">'+items.map(i=>'<span data-chip="'+i[0]+'" class="'+(i[3]?'off':'')+'"><span class="gta-key">'+i[2]+'</span>'+i[1]+'</span>').join('')+'</div>';}
 function bindChips(root,fn){root.querySelectorAll('[data-chip]').forEach(c=>c.addEventListener('click',()=>fn(c.dataset.chip)));}
