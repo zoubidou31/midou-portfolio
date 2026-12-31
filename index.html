@@ -4612,7 +4612,6 @@ function renderOpening(){
 function renderReveal(){
   const count=(7744346+Math.floor(Math.random()*900)).toLocaleString('en-US');
   $('gta-reveal').innerHTML='<div class="gta-video-wrap"><video id="gta-rdb" src="rdb.mp4" autoplay playsinline></video></div>'
-  +'<div class="gta-count">😂 وقعت في المقلب!<b>'+count+'</b></div>'
   +chips([['pass','Pass It On','Y'],['share','Share','X']]);
   show('reveal');const rv=$('gta-rdb');if(rv){rv.play().catch(()=>{rv.controls=true;});}
   bindChips($('gta-reveal'),()=>{
